@@ -40,4 +40,4 @@ func test_sim_does_not_run_systems_after_match_ended() -> void:
 
 func test_default_pipeline_has_all_systems_in_tick_order() -> void:
 	var names: Array = SimPipeline.default_systems().map(func(system: SimSystem) -> String: return system.get_script().get_global_name())
-	assert_eq(names, ["CommandSystem", "SpawnSystem", "MovementSystem", "CombatSystem", "RespawnSystem", "CleanupSystem", "WinSystem"])
+	assert_eq(names, ["BotSystem", "CommandSystem", "SpawnSystem", "MovementSystem", "CombatSystem", "HealSystem", "RespawnSystem", "CleanupSystem", "WinSystem"])
