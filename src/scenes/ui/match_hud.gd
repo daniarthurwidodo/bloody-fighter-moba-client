@@ -1,0 +1,51 @@
+class_name MatchHud
+extends CanvasLayer
+## Shows match time and the result. Reads the sim, never changes it.
+
+const HUMAN_TEAM: Team.Id = Team.Id.BLUE
+const TEXT_TIME: String = "%02d:%02d"
+const TEXT_VICTORY: String = "VICTORY"
+const TEXT_DEFEAT: String = "DEFEAT"
+const FONT_SIZE_TIME: int = 32
+const FONT_SIZE_RESULT: int = 96
+const SECONDS_PER_MINUTE: int = 60
+const MARGIN: float = 24.0
+
+var _time_label: Label
+var _result_label: Label
+
+
+func _ready() -> void:
+	_time_label = _make_label(FONT_SIZE_TIME)
+	_time_label.position = Vector2(MARGIN, MARGIN)
+	_result_label = _make_label(FONT_SIZE_RESULT)
+	_result_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_result_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_result_label.grow_vertical = Control.GROW_DIRECTION_BOTH
+
+
+func show_sim(sim: Sim) -> void:
+	var seconds: int = sim.tick_count / GameData.TICKS_PER_SECOND
+	_time_label.text = TEXT_TIME % [seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE]
+	_result_label.text = _result_text(sim)
+
+
+func result_text() -> String:
+	return _result_label.text
+
+
+func time_text() -> String:
+	return _time_label.text
+
+
+func _result_text(sim: Sim) -> String:
+	if sim.state != Sim.MatchState.ENDED:
+		return ""
+	return TEXT_VICTORY if sim.winner == HUMAN_TEAM else TEXT_DEFEAT
+
+
+func _make_label(font_size: int) -> Label:
+	var label: Label = Label.new()
+	label.add_theme_font_size_override("font_size", font_size)
+	add_child(label)
+	return label

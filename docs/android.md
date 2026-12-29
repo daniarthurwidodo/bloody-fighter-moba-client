@@ -5,24 +5,30 @@
 - JDK 17
 - Godot 4.8 and Android export templates (install template in step 2)
 
-## Setup (step 2 and 6)
-1. Install Godot 4.8 export templates (Godot editor: Editor > Manage Export Templates).
-2. In Godot Editor Settings, set the Android SDK path and JDK path.
-3. AVD `bfm-pixel` exists (Pixel 6, Android 35, arm64). Start it: `$ANDROID_HOME/emulator/emulator -avd bfm-pixel`.
-4. Make a debug keystore with `keytool`. Do not commit it.
-5. Add an Android export preset in `export_presets.cfg`. Renderer: Compatibility. Orientation: landscape.
+## Setup (done on this machine)
+1. Godot 4.8 export templates: installed (`~/Library/Application Support/Godot/export_templates/4.8.stable`).
+2. Godot editor settings (`editor_settings-4.8.tres`): `android_sdk_path`, `java_sdk_path` (JDK 17) and `debug_keystore` (`~/.android/debug.keystore`, alias `androiddebugkey`, password `android`) are set.
+3. SDK: `build-tools;36.1.0` (Godot 4.8 asks for it), `system-images;android-35;google_apis;arm64-v8a`.
+4. AVD `bfm-pixel` (Pixel 6, Android 35, arm64).
+5. `export_presets.cfg`: preset `Android`, package `com.bloodyfighter.moba`, arm64-v8a only, no Gradle build, debug signing.
+6. `project.godot`: Compatibility renderer, landscape, `import_etc2_astc=true` (Android export needs it).
 
 ## Run
 ```
-scripts/run-android.sh    # export debug APK, adb install, launch, tail logcat
+$ANDROID_HOME/emulator/emulator -avd bfm-pixel -no-window -no-audio -gpu swiftshader_indirect &
+scripts/run-android.sh        # export, install, launch, check the log
+SCREENSHOT=/tmp/shot.png scripts/run-android.sh   # also save a screenshot
 ```
-(created in step 6)
+Stop the emulator with `adb emu kill`. Drop `-no-window` to see the screen.
 
-## Checks
-- `adb devices` lists the emulator.
-- `adb logcat -s godot` shows no errors after launch.
-- Match scene runs at 30 FPS or more.
+## Checks (run 2026-12-29, all pass)
+- `adb devices` lists `emulator-5554  device`.
+- Debug APK is 27 MB. Install and launch work. The launcher activity is `com.godot.game.GodotAppLauncher`.
+- `adb logcat -s godot` shows the engine start, `OpenGL ES 3.1 ... Compatibility`, and `[INFO] [match] started with 6 units`. No crash, no script error.
+- Screenshot after 70 s shows the lane scene with match time 01:10.
 
 ## Notes
-- Compatibility renderer first. Try the Mobile renderer on a real device later.
-- Never commit keystores or passwords.
+- The first launch shows the Android "Viewing full screen" notice. Tap "Got it".
+- Godot stops the adb server when the export ends. The script starts it again.
+- With `swiftshader_indirect` the GPU is software only. FPS numbers from it mean little. Measure FPS on a real phone.
+- Never commit keystores or passwords. `build/` is ignored by git.

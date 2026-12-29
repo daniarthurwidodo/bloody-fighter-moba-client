@@ -10,11 +10,12 @@ Android first (emulator, then device). Local play with bots. Backend comes later
 | Path | Content |
 |---|---|
 | `./` | Godot project root (this folder) |
-| `src/core/` | Game logic. Pure GDScript. No `Node`. |
+| `src/core/` | Game logic. Pure GDScript. No `Node`. Folders: `sim/`, `entities/`, `systems/`, `rules/`, `data/`, `log/` |
 | `src/scenes/` | Views and input. Thin. |
 | `tests/` | GUT tests (`unit/`, `integration/`) |
+| `tasks.md` | Task tracker. Update with each task. |
 | `docs/gdd/` | Game design, one file per topic |
-| `docs/*.md` | Architecture, testing, Android, backlog |
+| `docs/*.md` | Architecture, testing, Android |
 | `scripts/` | `test.sh`, later `run-android.sh` |
 
 The backend lives in a separate folder (`../bloody-fighter-backend/`). It is empty. Do not use it yet.
@@ -26,6 +27,9 @@ The backend lives in a separate folder (`../bloody-fighter-backend/`). It is emp
 
 Core uses a fixed step: `Sim.tick()`. Same input gives same output. No `randf()` without the sim seed.
 This keeps core ready to run on a server later.
+
+## Tasks
+`tasks.md` is the task tracker. Read it to find the next task. Update the status and evidence in the same change as the work.
 
 ## TDD (mandatory)
 1. **Red.** Write one failing GUT test from one acceptance criterion. Run it. See it fail for the right reason.
@@ -61,6 +65,23 @@ Then the minion health is lower by the tower damage
 - Write a comment only for a non-obvious WHY.
 - Search for existing code before you write new code.
 - Smallest change that works. Do not refactor unrelated code.
+
+## OOP (mandatory)
+Apply these in every class. The examples are real code in this repo.
+- **Encapsulation.** Name a member with `_` if no other class needs it. State that only one class may change is read-only outside: use a getter-only property. Example: `Unit.hp` has no setter. Change it with `take_damage()` and `respawn()`. Plain data classes (`UnitStats`) may keep public fields.
+- **Single responsibility.** One reason to change per class. Example: `TargetSelector` picks a target. `CombatSystem` applies the attack. `WorldBuilder` draws scenery. `Match` runs the loop.
+- **Open/closed.** Add behavior with a new class, not a new `if` or `match` on a unit kind. Examples: a new tick step is a `SimSystem` subclass in `SimPipeline`. A new protection is a `ProtectionRule` subclass in `CombatRules`.
+- **Liskov.** A subclass works anywhere its base works. Do not change what the base promises. Do not make an override fail on valid input.
+- **Interface segregation.** Keep abstract bases small (one or two methods). Mark them `@abstract`. Example: `SimSystem` has only `run(sim)`.
+- **Dependency inversion.** Core depends on abstractions. A class receives its dependencies as constructor parameters, with a default. Example: `Sim.new(seed, systems = SimPipeline.default_systems())`. Tests pass fakes. Do not `new` a concrete dependency inside logic that tests must swap.
+- **Composition over inheritance.** At most 2 levels: one abstract base, then the concrete class.
+- **Singleton.** One instance for shared stateful services only. In core that is `Log` (static). Add no other static mutable state. Static functions are for pure helpers with no state (`LaneData`, `GameData`, `TargetSelector`, `CombatRules`). In scenes, use a Godot autoload for a shared service.
+
+### Refactoring
+- Refactor only when all tests pass. The behavior must not change.
+- Run `scripts/test.sh` before and after. Both runs must exit 0.
+- Do one refactor at a time. If it adds a new seam (an injected dependency, a new base class), write a test for the seam first.
+- Write the refactor in `tasks.md` (Evidence column or Notes).
 
 ## Logging
 Use `Log` (`src/core/log/log.gd`). It is static, so core and scenes can both call it.

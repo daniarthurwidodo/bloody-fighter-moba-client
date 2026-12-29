@@ -1,16 +1,16 @@
 # 07 Controls and Camera (Mobile)
 
 ## Camera
-- Fixed top-down angle, like Wild Rift. Follows the player hero (M2). In M1 it follows a free pan.
+- Fixed top-down angle, like Wild Rift. Follows the player hero (no drag pan from M2).
 - No player rotation of the camera.
 
 ## Touch controls
 | Input | Action |
 |---|---|
 | Left thumb, virtual joystick | Move hero |
-| Right thumb, attack button | Basic attack |
+| (none) | Basic attack is automatic (heroes auto-attack in range) |
 | Right thumb, 3 skill buttons | Skills (M2) |
-| Two-finger or edge drag | Pan camera (M1 only) |
+| (none) | Camera follows the hero |
 
 ## Rules
 - UI sits in safe areas. Buttons are at least 48 dp.

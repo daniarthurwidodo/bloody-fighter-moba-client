@@ -14,13 +14,21 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - 2026-12-29: Logging uses static `Log` (`src/core/log/log.gd`) with an injectable sink. No raw `print`/`push_*` elsewhere.
 - 2026-12-29: `scripts/test.sh` fails on script load errors (GUT exits 0 on parse errors).
 
+- 2026-12-29: User approved auto-run of all tasks (T06 to T16) without a per-task ask. Still stop for: commits (user writes message), ambiguous criteria, `sudo`/destructive commands, installs outside the plan.
+- 2026-12-29: Unit position is `Vector2` on the ground plane (x, z). Scenes map it to 3D.
+
 ## Environment
 - Android SDK: `~/Library/Android/sdk` (`adb`, `emulator` present).
 - JDK 17 installed.
 - Godot 4.8.stable is at `~/Desktop/godot-4.8/Godot.app` (no admin rights, so no `/Applications`; binary: `Contents/MacOS/Godot`). Not on `PATH`. `brew install --cask godot` into `/Applications` needs `sudo`, so do not use it. Scripts use the `GODOT` env var, with this path as default.
 - Apple Silicon: use an arm64 emulator image.
 - AVD: `bfm-pixel` created 2026-12-29 (Pixel 6, Android 35 `google_apis` arm64-v8a, in `~/.android/avd/`). Not booted yet. Start: `$ANDROID_HOME/emulator/emulator -avd bfm-pixel`. Image installed with `cmdline-tools/23.0/bin/sdkmanager` (`cmdline-tools/latest` is the older 19.0). Needs `JAVA_HOME` = JDK 17. SDK also has platforms android-33 to 37, build-tools 30.0.3 to 37.0.0, NDK 27.1 and 28.2.
-- Godot 4.8 editor settings: `android_sdk_path` is set. `java_sdk_path` is empty and `JAVA_HOME` is unset (`java` on `PATH` is 17). `debug_keystore` points to a missing file under `~/Library/Application Support/Godot/keystores/`. `~/.android/debug.keystore` exists. Fix in step 6.
+- Godot 4.8 editor settings fixed 2026-12-29 (backup of old file in the session scratch only): `java_sdk_path` = JDK 17, `debug_keystore` = `~/.android/debug.keystore`. Godot 4.8 export needs SDK `build-tools;36.1.0` and project setting `import_etc2_astc=true`.
+
+- 2026-12-29: T01 to T11 done. `scripts/run-android.sh` exports, installs and launches on the emulator. T12 (heroes) is blocked until the hero spec is written.
+
+- 2026-12-29: OOP rules added to `AGENTS.md`. Sim runs an injectable `SimSystem` pipeline (`SimPipeline`). Protection is one `ProtectionRule` class per kind. `Unit.hp` is read-only. New tick steps are new `SimSystem` classes.
+- 2026-12-29: Hero defaults approved by user (HP 800, damage 60, range 2.5, cooldown 15, speed 6.5, respawn 200 ticks). Heroes auto-attack. Skills are T17 (blocked on spec).
 
 ## Open questions
 - Hero roster and abilities (see `docs/gdd/05-heroes.md`).

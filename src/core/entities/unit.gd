@@ -1,0 +1,64 @@
+class_name Unit
+extends RefCounted
+## One fighting thing on the map. Position is on the ground plane (x, z).
+
+const LOG_TAG: String = "unit"
+
+var team: Team.Id
+var position: Vector2
+var stats: UnitStats
+## Read-only from outside. Change it with `take_damage` and `respawn`.
+var hp: int:
+	get:
+		return _hp
+var _hp: int
+var spawn_position: Vector2
+var respawn_ticks_left: int = 0
+var cooldown_ticks_left: int = 0
+## Minions: points to walk, and the index of the next one.
+var path: PackedVector2Array = PackedVector2Array()
+var path_index: int = 0
+
+
+func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -> void:
+	team = unit_team
+	position = start_position
+	spawn_position = start_position
+	stats = unit_stats
+	_hp = unit_stats.max_hp
+
+
+func attack(target: Unit) -> void:
+	target.take_damage(stats.attack_damage)
+
+
+func take_damage(amount: int) -> void:
+	if amount < 0:
+		Log.error(LOG_TAG, "negative damage rejected: %d" % amount)
+		return
+	var was_alive: bool = not is_dead()
+	_hp = maxi(_hp - amount, 0)
+	if was_alive and is_dead():
+		respawn_ticks_left = stats.respawn_ticks
+
+
+func is_dead() -> bool:
+	return hp <= 0
+
+
+func is_structure() -> bool:
+	return stats.kind == UnitStats.Kind.TOWER or stats.kind == UnitStats.Kind.BASE
+
+
+func distance_to(other: Unit) -> float:
+	return position.distance_to(other.position)
+
+
+func can_respawn() -> bool:
+	return stats.respawn_ticks > 0
+
+
+func respawn() -> void:
+	_hp = stats.max_hp
+	position = spawn_position
+	cooldown_ticks_left = 0

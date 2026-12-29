@@ -3,6 +3,7 @@ extends GutTest
 const SEED: int = 12345
 const OTHER_SEED: int = 54321
 const LONG_RUN_TICKS: int = 1000
+const UNIT_HP: int = 50
 
 
 func test_new_sim_is_running_at_tick_zero() -> void:
@@ -48,3 +49,27 @@ func _run(seed_value: int, ticks: int) -> Sim:
 	for i in ticks:
 		sim.tick()
 	return sim
+
+
+func test_tick_removes_dead_units() -> void:
+	var sim: Sim = Sim.new(SEED)
+	var alive: Unit = _make_unit(Team.Id.BLUE)
+	var dead: Unit = _make_unit(Team.Id.RED)
+	dead.take_damage(UNIT_HP)
+	sim.add_unit(alive)
+	sim.add_unit(dead)
+	sim.tick()
+	assert_eq(sim.units, [alive])
+
+
+func test_tick_keeps_living_units() -> void:
+	var sim: Sim = Sim.new(SEED)
+	sim.add_unit(_make_unit(Team.Id.BLUE))
+	sim.tick()
+	assert_eq(sim.units.size(), 1)
+
+
+func _make_unit(team: Team.Id) -> Unit:
+	var stats: UnitStats = UnitStats.new()
+	stats.max_hp = UNIT_HP
+	return Unit.new(team, Vector2.ZERO, stats)
