@@ -2,7 +2,7 @@
 
 ## Unit stats
 Every unit has: `team`, `position`, `max_hp`, `hp`, `attack_damage`, `attack_range`, `attack_cooldown_ticks`, `move_speed`.
-Stat values live in `core/data/`. Starting values are tunable.
+Stat values live in `src/core/data/`. Starting values are tunable.
 
 ## Minion types (M1)
 | Type | Role | Notes |

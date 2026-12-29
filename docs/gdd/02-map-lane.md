@@ -6,7 +6,7 @@
 - Lane is a list of waypoints. Minions walk waypoints in order.
 - Ground is flat in M1. No jungle, no walls.
 
-## Starting layout (tunable, in `core/data/`)
+## Starting layout (tunable, in `src/core/data/`)
 | Item | Per team |
 |---|---|
 | Base | 1 |

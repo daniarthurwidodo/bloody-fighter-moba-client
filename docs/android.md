@@ -8,7 +8,7 @@
 ## Setup (step 2 and 6)
 1. Install Godot 4.8 export templates (Godot editor: Editor > Manage Export Templates).
 2. In Godot Editor Settings, set the Android SDK path and JDK path.
-3. Create an AVD with an **arm64** system image (Apple Silicon): `avdmanager create avd ...`.
+3. AVD `bfm-pixel` exists (Pixel 6, Android 35, arm64). Start it: `$ANDROID_HOME/emulator/emulator -avd bfm-pixel`.
 4. Make a debug keystore with `keytool`. Do not commit it.
 5. Add an Android export preset in `export_presets.cfg`. Renderer: Compatibility. Orientation: landscape.
 

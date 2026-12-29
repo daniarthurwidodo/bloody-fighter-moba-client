@@ -18,4 +18,12 @@ fi
 # Build the class cache so class_name scripts resolve on a fresh checkout.
 "$GODOT" --headless --path "$PROJECT" --import >/dev/null 2>&1 || true
 
-exec "$GODOT" --headless --path "$PROJECT" -s addons/gut/gut_cmdln.gd -gexit "$@"
+OUTPUT="$("$GODOT" --headless --path "$PROJECT" -s addons/gut/gut_cmdln.gd -gexit "$@" 2>&1)" && STATUS=0 || STATUS=$?
+printf '%s\n' "$OUTPUT"
+
+# GUT exits 0 when a test script fails to load. Fail on these markers.
+if printf '%s' "$OUTPUT" | grep -qE 'SCRIPT ERROR|Ignoring script'; then
+  echo "test.sh: a script failed to load (see output above)." >&2
+  exit 1
+fi
+exit "$STATUS"
