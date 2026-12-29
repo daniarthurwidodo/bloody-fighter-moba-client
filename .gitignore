@@ -1,0 +1,55 @@
+# --- Godot 4 ---
+# Import cache and editor state. Rebuilt by `godot --import`.
+.godot/
+# Gradle build template. Created by "Install Android Build Template".
+/android/
+# Mono/C# output (not used, kept out by default)
+.mono/
+data_*/
+# Do NOT ignore *.uid files. Godot 4.4+ needs them in git.
+
+# --- Export output ---
+# Keep export_presets.cfg in git. Never put passwords in it.
+# Release keystore and passwords go in the editor settings or env vars.
+export_presets.cfg.bak
+/build/
+/exports/
+*.apk
+*.aab
+*.idsig
+*.pck
+
+# --- Secrets ---
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# --- Test and tool output ---
+# GUT may write result files here.
+tests/_results/
+*.log
+*.tmp
+*.bak
+
+# --- Claude Code local state ---
+.claude/settings.local.json
+.claude/*.local.*
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- OS ---
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
