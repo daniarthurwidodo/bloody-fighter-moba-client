@@ -32,3 +32,20 @@ func test_inner_tower_is_closer_to_own_base_than_outer_tower() -> void:
 func test_blue_path_starts_at_blue_base_and_red_path_at_red_base() -> void:
 	assert_eq(LaneData.path_for(Team.Id.BLUE)[0], LaneData.base_position(Team.Id.BLUE))
 	assert_eq(LaneData.path_for(Team.Id.RED)[0], LaneData.base_position(Team.Id.RED))
+
+
+func test_point_inside_platform_is_unchanged() -> void:
+	var inside: Vector2 = Vector2(10.0, 2.0)
+	assert_eq(LaneData.clamp_to_platform(inside), inside)
+
+
+func test_point_past_the_side_edge_is_pulled_back() -> void:
+	var result: Vector2 = LaneData.clamp_to_platform(Vector2(0.0, 100.0))
+	assert_almost_eq(result.y, LaneData.PLATFORM_HALF_DEPTH - LaneData.PLATFORM_EDGE_INSET, 0.0001)
+	assert_almost_eq(LaneData.clamp_to_platform(Vector2(0.0, -100.0)).y, -result.y, 0.0001)
+
+
+func test_point_past_either_end_is_pulled_back() -> void:
+	var reach: float = LaneData.WAYPOINTS[LaneData.WAYPOINTS.size() - 1].x + LaneData.PLATFORM_END_MARGIN - LaneData.PLATFORM_EDGE_INSET
+	assert_almost_eq(LaneData.clamp_to_platform(Vector2(1000.0, 0.0)).x, reach, 0.0001)
+	assert_almost_eq(LaneData.clamp_to_platform(Vector2(-1000.0, 0.0)).x, -reach, 0.0001)

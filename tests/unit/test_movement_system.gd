@@ -6,6 +6,7 @@ const SEED: int = 1
 const EPSILON: float = 0.0001
 const SHORT_HOP: float = 0.05
 const LONG_WAY: float = 10.0
+const WALK_TICKS: int = 2000
 
 
 func test_minion_moves_toward_next_waypoint_by_one_step() -> void:
@@ -61,3 +62,24 @@ func _minion_on_path(path: PackedVector2Array) -> Unit:
 	minion.path = path
 	minion.path_index = 1
 	return minion
+
+
+func test_steered_hero_cannot_leave_the_platform_sideways() -> void:
+	var sim: Sim = Sim.new(SEED)
+	var hero: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	sim.add_unit(hero)
+	hero.set_move_direction(Vector2.DOWN)
+	for i in WALK_TICKS:
+		sim.tick()
+	assert_lte(hero.position.y, LaneData.PLATFORM_HALF_DEPTH)
+
+
+func test_steered_hero_cannot_leave_the_platform_past_the_end() -> void:
+	var sim: Sim = Sim.new(SEED)
+	var hero: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	sim.add_unit(hero)
+	hero.set_move_direction(Vector2.RIGHT)
+	for i in WALK_TICKS:
+		sim.tick()
+	var edge: float = LaneData.WAYPOINTS[LaneData.WAYPOINTS.size() - 1].x + LaneData.PLATFORM_END_MARGIN
+	assert_lte(hero.position.x, edge)

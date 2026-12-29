@@ -14,7 +14,7 @@ func _move_unit(unit: Unit, units: Array[Unit]) -> void:
 	if unit.is_dead() or unit.is_structure():
 		return
 	if unit.move_direction != Vector2.ZERO:
-		unit.position += unit.move_direction * _step_length(unit)
+		unit.position = LaneData.clamp_to_platform(unit.position + unit.move_direction * _step_length(unit))
 		return
 	var focus: Unit = TargetSelector.valid_focus(unit, units)
 	if focus != null:

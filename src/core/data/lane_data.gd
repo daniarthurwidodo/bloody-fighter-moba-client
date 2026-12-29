@@ -9,6 +9,11 @@ const WAYPOINTS: PackedVector2Array = [
 	Vector2(30.0, 0.0),
 	Vector2(60.0, 0.0),
 ]
+## The platform units walk on. It reaches past the end bases by the end margin and 8 units to each side.
+const PLATFORM_END_MARGIN: float = 10.0
+const PLATFORM_HALF_DEPTH: float = 8.0
+## Units stop this far inside the edge, so the body stays on the ground.
+const PLATFORM_EDGE_INSET: float = 1.0
 ## Distance from own base to the tower, by tower rank (0 = outer, 1 = inner).
 const TOWER_OFFSETS: PackedFloat32Array = [35.0, 10.0]
 
@@ -29,3 +34,9 @@ static func path_for(team: Team.Id) -> PackedVector2Array:
 	if team == Team.Id.RED:
 		path.reverse()
 	return path
+
+
+static func clamp_to_platform(point: Vector2) -> Vector2:
+	var reach_x: float = WAYPOINTS[WAYPOINTS.size() - 1].x + PLATFORM_END_MARGIN - PLATFORM_EDGE_INSET
+	var reach_y: float = PLATFORM_HALF_DEPTH - PLATFORM_EDGE_INSET
+	return Vector2(clampf(point.x, -reach_x, reach_x), clampf(point.y, -reach_y, reach_y))
