@@ -71,3 +71,14 @@ func _body_color(view: UnitView) -> Color:
 func test_every_unit_kind_has_a_body_size() -> void:
 	for kind in UnitStats.Kind.values():
 		assert_true(ViewStyle.BODY_SIZES.has(kind), "missing size for kind %d" % kind)
+
+
+func test_dead_unit_view_is_hidden_and_shown_again_after_respawn() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind(unit)
+	unit.take_damage(unit.hp)
+	view.refresh_visibility()
+	assert_false(view.visible)
+	unit.respawn()
+	view.refresh_visibility()
+	assert_true(view.visible)

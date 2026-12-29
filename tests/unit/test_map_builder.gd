@@ -39,3 +39,13 @@ func _count(sim: Sim, team: Team.Id, kind: UnitStats.Kind) -> int:
 		if unit.team == team and unit.stats.kind == kind:
 			total += 1
 	return total
+
+
+func test_add_hero_puts_a_hero_at_the_team_base() -> void:
+	var sim: Sim = Sim.new(SEED)
+	MapBuilder.populate(sim)
+	var hero: Unit = MapBuilder.add_hero(sim, Team.Id.RED)
+	assert_eq(hero.stats.kind, UnitStats.Kind.HERO)
+	assert_eq(hero.team, Team.Id.RED)
+	assert_eq(hero.position, LaneData.base_position(Team.Id.RED))
+	assert_true(sim.units.has(hero))
