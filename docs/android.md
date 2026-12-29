@@ -32,3 +32,9 @@ Stop the emulator with `adb emu kill`. Drop `-no-window` to see the screen.
 - Godot stops the adb server when the export ends. The script starts it again.
 - With `swiftshader_indirect` the GPU is software only. FPS numbers from it mean little. Measure FPS on a real phone.
 - Never commit keystores or passwords. `build/` is ignored by git.
+
+## Real phone (Galaxy A13, `SM-A135F`)
+- The phone reports only 32-bit ARM (`armeabi-v7a`). `export_presets.cfg` builds both `armeabi-v7a` and `arm64-v8a`. The APK is about 55 MB.
+- With more than one device, set `ANDROID_SERIAL=<serial>` before `scripts/run-android.sh`. Get the serial with `adb devices`.
+- Result on 2026-12-29: 59 to 60 FPS on the idle scene (Mali-G52, 60 Hz). Play-time FPS is not checked yet.
+- Godot logs `Image format RGBAFloat not supported by hardware, converting to RGBAHalf` 4 times at start. The engine does this. It is harmless.
