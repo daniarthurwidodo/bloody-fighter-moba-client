@@ -37,3 +37,4 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - Free camera option: not planned.
 - PC input (T21): `PcInput` sends signals, `Match` builds commands. `Command` base class with `MoveCommand` and `AttackCommand`. Headless test note: the headless window is 64x64, so mouse positions in `Input.parse_input_event` are scaled by the stretch factor. Compensate in scratch scripts.
 - Reference image `docs/assets/image.png` (Mobile Legends): camera is perspective, not orthographic. Review and open decisions are in GDD 07.
+- Warning check (2026-12-29): test.sh loads all src scripts with --debug and fails on WARNING. Silence an intended warning with @warning_ignore_start/_restore around the lines, not on the function.

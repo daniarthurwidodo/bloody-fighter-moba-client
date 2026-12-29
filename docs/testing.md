@@ -23,3 +23,9 @@ scripts/test.sh -gtest=res://tests/unit/test_combat.gd   # one file
 
 ## TDD loop
 Red, green, refactor. See `AGENTS.md`.
+
+## Warning check
+- `scripts/test.sh` first loads every script in `src/` with `godot --debug` (`tests/tools/load_all_scripts.gd`). Godot prints analyzer warnings only in debug mode.
+- The run fails on any `WARNING:`, `SCRIPT ERROR` or `Parse Error`, and on a script that does not load.
+- `project.godot` sets `debug/gdscript/warnings/treat_warnings_as_errors=true`, so the editor treats warnings as errors too.
+- An intended warning is silenced for the lines that need it: `@warning_ignore_start("name")` and `@warning_ignore_restore("name")`. `@warning_ignore` on a function does not reach the statements inside it.

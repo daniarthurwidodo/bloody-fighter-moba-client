@@ -40,11 +40,12 @@ func _ready() -> void:
 	_result_label.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
-# Whole seconds and whole minutes are wanted, so the lost decimal part is intended.
-@warning_ignore("integer_division")
 func show_sim(sim: Sim) -> void:
+	# Whole seconds and whole minutes are wanted, so the lost decimal part is intended.
+	@warning_ignore_start("integer_division")
 	var seconds: int = sim.tick_count / GameData.TICKS_PER_SECOND
 	_time_label.text = TEXT_TIME % [seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE]
+	@warning_ignore_restore("integer_division")
 	_result_label.text = _result_text(sim)
 	_fps_label.text = TEXT_FPS % Engine.get_frames_per_second()
 
