@@ -69,6 +69,6 @@ func _safe_area_in_viewport() -> Rect2:
 	var window_size: Vector2 = Vector2(DisplayServer.window_get_size())
 	if safe.size == Vector2i.ZERO or window_size.x <= 0.0 or window_size.y <= 0.0:
 		return viewport_rect
-	var scale: Vector2 = viewport_rect.size / window_size
-	var area: Rect2 = Rect2(Vector2(safe.position) * scale, Vector2(safe.size) * scale)
+	var viewport_per_window: Vector2 = viewport_rect.size / window_size
+	var area: Rect2 = Rect2(Vector2(safe.position) * viewport_per_window, Vector2(safe.size) * viewport_per_window)
 	return area.intersection(viewport_rect)

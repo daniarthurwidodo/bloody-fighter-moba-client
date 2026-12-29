@@ -18,6 +18,15 @@ fi
 # Build the class cache so class_name scripts resolve on a fresh checkout.
 "$GODOT" --headless --path "$PROJECT" --import >/dev/null 2>&1 || true
 
+# Godot prints analyzer warnings only in debug mode. Load every script once with --debug.
+# project.godot turns warnings into errors, so a warning also fails the load.
+LOAD_OUTPUT="$("$GODOT" --headless --debug --path "$PROJECT" -s tests/tools/load_all_scripts.gd 2>&1)" && LOAD_STATUS=0 || LOAD_STATUS=$?
+printf '%s\n' "$LOAD_OUTPUT"
+if [ "$LOAD_STATUS" -ne 0 ] || printf '%s' "$LOAD_OUTPUT" | grep -qE 'WARNING:|SCRIPT ERROR|Parse Error'; then
+  echo "test.sh: a script has a warning or does not load (see output above)." >&2
+  exit 1
+fi
+
 OUTPUT="$("$GODOT" --headless --path "$PROJECT" -s addons/gut/gut_cmdln.gd -gexit "$@" 2>&1)" && STATUS=0 || STATUS=$?
 printf '%s\n' "$OUTPUT"
 
