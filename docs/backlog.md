@@ -8,7 +8,7 @@ Status: `[ ]` open, `[x]` done. Each task needs acceptance criteria from `docs/g
 - [x] 3. Scaffold Godot project, GUT, `scripts/test.sh`, smoke test
 
 ## M1 Lane, towers, minions, base
-- [ ] 4a. Sim tick and match state (`01-core-loop`)
+- [x] 4a. Sim tick and match state (`01-core-loop`)
 - [ ] 4b. Unit, health, combat (`03-units-minions`)
 - [ ] 4c. Towers and base rules (`04-towers-base`)
 - [ ] 4d. Lane data and minion waves (`02-map-lane`, `03-units-minions`)
