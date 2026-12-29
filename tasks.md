@@ -12,7 +12,7 @@ Single task tracker for this project. Agents and humans update it in the same ch
 - Task flow and agent roles: see `AGENTS.md` (Spec → Test → Build → Review → Verify).
 
 ## Current
-**Next task: T13** (Touch controls). Auto-run approved for T06 to T16 (see `MEMORY.md`).
+**Next task: T14** (Bot state machine). Auto-run approved for T06 to T16 (see `MEMORY.md`).
 
 ## M0 Setup
 | ID | Task | Status | Criteria | Evidence |
@@ -33,12 +33,13 @@ Single task tracker for this project. Agents and humans update it in the same ch
 | T10 | Match scene: 3D lane, unit views, health bars, fixed camera | DONE | `gdd/08-art-audio.md` | 70 of 70 tests pass. Headless run 120000 frames: no errors. Render check: blue round, red angular, health bars, fixed angle (frame `f00000398.png`). Known gaps: see Notes |
 | T11 | Android: fix Godot settings (`java_sdk_path`, debug keystore), export preset, run on `bfm-pixel` | DONE | `docs/android.md` | `scripts/run-android.sh` exit 0: app running, no errors in log. Screenshot at 01:10 shows lane scene. FPS not measured (software GPU) |
 | T18 | OOP refactor: system pipeline, `TargetSelector`, protection rules, read-only `hp`, `WorldBuilder` | DONE | `AGENTS.md` (OOP) | 83 of 83 tests pass before and after. Seam tests added first (3). Scene runs headless, no errors |
+| T19 | Camera sensitivity, frame-rate independent smoothing, FPS counter, sim tick budget guard | DONE | user request | 117 of 117 tests pass, test.sh exit 0. Sim tick avg 278 us, worst 713 us (allowed 2000 us). Emulator shows 18 to 26 FPS on a software GPU: the 60 FPS minimum is NOT verified, needs a real phone |
 
 ## M2 Heroes and bots
 | ID | Task | Status | Criteria | Evidence |
 |---|---|---|---|---|
 | T12 | Hero entity and respawn | DONE | `gdd/05-heroes.md` (draft defaults, user approved) | 80 of 80 tests pass, test.sh exit 0 |
-| T13 | Touch controls: joystick, move command, camera follow | DOING | `gdd/07-controls-mobile.md` | — |
+| T13 | Touch controls: joystick, move command, camera follow | DONE | `gdd/07-controls-mobile.md` | Core and math tests pass (see T19 count). Emulator: stick drag moved the hero, camera followed, no crash, stick inside the safe area (shots in session scratch) |
 | T14 | Bot state machine | TODO | `gdd/06-bots-ai.md` | — |
 | T15 | Full 5v5 bot match test | TODO | `gdd/06-bots-ai.md` | — |
 | T17 | Hero skills (3 per hero, cooldowns) | BLOCKED | `gdd/05-heroes.md` | Blocked: skill list not specified |
@@ -52,22 +53,14 @@ Single task tracker for this project. Agents and humans update it in the same ch
 - Backend (separate folder `../bloody-fighter-backend/`): run core on a server.
 
 ## Notes
+- **60 FPS minimum is not verified.** The emulator GPU is software only (18 to 26 FPS). Measure on a real phone with the on-screen FPS label. `tests/unit/test_sim_performance.gd` only proves the sim leaves room in the frame.
+- Camera sensitivity is a property of `CameraRig` (0.25 to 2.0, default 1.0). No settings screen yet.
 - Minions of one wave spawn at the same point and walk the same line, so they draw on top of each other. Polish task (T16): spread the spawn.
-- Equal waves nearly cancel each other. A match takes a very long time to end (probe: outer tower still alive after 24000 ticks). Balance task (T16).
+- Equal waves nearly cancel each other. A match takes a very long time to end. Balance task (T16).
 - Victory/Defeat text is checked by `tests/unit/test_match_hud.gd`, not by a full match run.
-- Camera pan is drag only (touch). Mouse drag works through touch emulation.
+- The human hero is on the map but cannot attack on command. It auto-attacks. Skills are T17 (blocked on spec).
+- Godot 4.8 has a built-in `VirtualJoystick` class. Our stick is `MoveStick` to avoid the clash.
+- `run-android.sh` retries the install, because Godot's export can stop the adb server late.
 
-## Current task detail: T13
-Agent flow: `sdet` → `senior-engineer` → `reviewer` → `qa-engineer` (emulator).
-Files: `src/core/sim/move_command.gd`, `src/core/sim/sim.gd`, `src/core/systems/movement_system.gd`, `src/scenes/ui/joystick_math.gd`, `src/scenes/ui/virtual_joystick.gd`, `src/scenes/camera/camera_rig.gd`, `src/scenes/match/match.gd`.
-
-Scope: move joystick and camera follow. There is no attack button: heroes auto-attack (`gdd/05-heroes.md`). Skill buttons come with T17.
-
-Criteria (from `gdd/07-controls-mobile.md` and `gdd/05-heroes.md`):
-- Given a touch on the joystick, When the finger moves, Then the move command direction matches the drag direction.
-- Given the joystick is released, When the sim ticks, Then the hero stops.
-- Given a move command, When the sim ticks, Then the hero moves by `move_speed` per second in that direction, and never faster for a long drag.
-- Given a dead hero, When it gets a move command, Then it does not move.
-- Given a command with no unit, When it is submitted, Then it is ignored and an error is logged.
-- Given a phone in landscape, When the match scene loads, Then the joystick is inside the safe area.
-- Given the match, When the hero moves, Then the camera follows it.
+## Current task detail: T14
+Not started. Needs the bot spec in `gdd/06-bots-ai.md` (state machine: PUSH, FIGHT, RETREAT, RECALL, with the HP retreat threshold). The thresholds are not set. Draft defaults to confirm: retreat below 30% HP, return to PUSH at 70% HP.

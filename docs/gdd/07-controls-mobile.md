@@ -3,6 +3,7 @@
 ## Camera
 - Fixed top-down angle, like Wild Rift. Follows the player hero (no drag pan from M2).
 - No player rotation of the camera.
+- Follow is smooth and does not depend on frame rate. Sensitivity (how fast it catches up) goes from 0.25 to 2.0, default 1.0.
 
 ## Touch controls
 | Input | Action |

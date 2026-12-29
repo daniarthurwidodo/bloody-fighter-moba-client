@@ -30,6 +30,8 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - 2026-12-29: OOP rules added to `AGENTS.md`. Sim runs an injectable `SimSystem` pipeline (`SimPipeline`). Protection is one `ProtectionRule` class per kind. `Unit.hp` is read-only. New tick steps are new `SimSystem` classes.
 - 2026-12-29: Hero defaults approved by user (HP 800, damage 60, range 2.5, cooldown 15, speed 6.5, respawn 200 ticks). Heroes auto-attack. Skills are T17 (blocked on spec).
 
+- 2026-12-29: T13 and T19 done (move stick `MoveStick`, `MoveCommand`, camera follow with sensitivity, FPS label). 60 FPS minimum is a target for real phones. The emulator cannot prove it. Godot 4.8 has a built-in `VirtualJoystick`, so do not use that class name.
+
 ## Open questions
 - Hero roster and abilities (see `docs/gdd/05-heroes.md`).
 - Free camera option: not planned.
