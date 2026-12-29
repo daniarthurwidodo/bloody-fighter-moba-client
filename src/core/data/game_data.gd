@@ -4,6 +4,9 @@ extends RefCounted
 
 const TICKS_PER_SECOND: int = 20
 
+## The team the player controls.
+const HUMAN_TEAM: Team.Id = Team.Id.BLUE
+
 const FIRST_WAVE_TICK: int = 100
 const WAVE_INTERVAL_TICKS: int = 600
 const WAVE_MELEE_COUNT: int = 3

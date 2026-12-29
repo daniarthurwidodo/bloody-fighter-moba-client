@@ -36,9 +36,14 @@ func refresh_health_bar() -> void:
 	_bar_fill.position.x = -(1.0 - ratio) * _bar_width * HALF
 
 
+func refresh_visibility() -> void:
+	visible = not _unit.is_dead()
+
+
 func _process(delta: float) -> void:
 	position = position.lerp(_target_position(), 1.0 - exp(-SMOOTHING * delta))
 	refresh_health_bar()
+	refresh_visibility()
 
 
 func _target_position() -> Vector3:

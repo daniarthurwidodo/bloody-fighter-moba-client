@@ -13,3 +13,9 @@ static func populate(sim: Sim) -> void:
 			var position: Vector2 = LaneData.tower_position(team, rank)
 			sim.add_unit(Unit.new(team, position, GameData.tower_stats(rank)))
 	sim.is_map_loaded = true
+
+
+static func add_hero(sim: Sim, team: Team.Id) -> Unit:
+	var hero: Unit = Unit.new(team, LaneData.base_position(team), GameData.hero_stats())
+	sim.add_unit(hero)
+	return hero

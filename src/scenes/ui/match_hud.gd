@@ -2,7 +2,6 @@ class_name MatchHud
 extends CanvasLayer
 ## Shows match time and the result. Reads the sim, never changes it.
 
-const HUMAN_TEAM: Team.Id = Team.Id.BLUE
 const TEXT_TIME: String = "%02d:%02d"
 const TEXT_VICTORY: String = "VICTORY"
 const TEXT_DEFEAT: String = "DEFEAT"
@@ -41,7 +40,7 @@ func time_text() -> String:
 func _result_text(sim: Sim) -> String:
 	if sim.state != Sim.MatchState.ENDED:
 		return ""
-	return TEXT_VICTORY if sim.winner == HUMAN_TEAM else TEXT_DEFEAT
+	return TEXT_VICTORY if sim.winner == GameData.HUMAN_TEAM else TEXT_DEFEAT
 
 
 func _make_label(font_size: int) -> Label:

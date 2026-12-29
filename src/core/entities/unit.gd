@@ -18,6 +18,8 @@ var cooldown_ticks_left: int = 0
 ## Minions: points to walk, and the index of the next one.
 var path: PackedVector2Array = PackedVector2Array()
 var path_index: int = 0
+## Heroes: where the player or bot is steering, length 0 to 1. Zero means standing still.
+var move_direction: Vector2 = Vector2.ZERO
 
 
 func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -> void:
@@ -46,6 +48,10 @@ func is_dead() -> bool:
 	return hp <= 0
 
 
+func set_move_direction(direction: Vector2) -> void:
+	move_direction = direction.limit_length(1.0)
+
+
 func is_structure() -> bool:
 	return stats.kind == UnitStats.Kind.TOWER or stats.kind == UnitStats.Kind.BASE
 
@@ -62,3 +68,4 @@ func respawn() -> void:
 	_hp = stats.max_hp
 	position = spawn_position
 	cooldown_ticks_left = 0
+	move_direction = Vector2.ZERO

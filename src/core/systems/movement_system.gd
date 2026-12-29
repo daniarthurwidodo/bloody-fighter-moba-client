@@ -1,6 +1,7 @@
 class_name MovementSystem
 extends SimSystem
-## Minions walk their path. A minion with a target in range stands still.
+## Units with a steering direction (heroes) move by it. Others walk their path.
+## A path walker with a target in range stands still.
 
 
 func run(sim: Sim) -> void:
@@ -9,14 +10,25 @@ func run(sim: Sim) -> void:
 
 
 func _move_unit(unit: Unit, units: Array[Unit]) -> void:
-	if unit.is_dead() or unit.is_structure() or unit.path_index >= unit.path.size():
+	if unit.is_dead() or unit.is_structure():
 		return
-	if TargetSelector.find_target(unit, units) != null:
+	if unit.move_direction != Vector2.ZERO:
+		unit.position += unit.move_direction * _step_length(unit)
+		return
+	_follow_path(unit, units)
+
+
+func _follow_path(unit: Unit, units: Array[Unit]) -> void:
+	if unit.path_index >= unit.path.size() or TargetSelector.find_target(unit, units) != null:
 		return
 	var waypoint: Vector2 = unit.path[unit.path_index]
-	var step: float = unit.stats.move_speed / GameData.TICKS_PER_SECOND
+	var step: float = _step_length(unit)
 	if unit.position.distance_to(waypoint) <= step:
 		unit.position = waypoint
 		unit.path_index += 1
 		return
 	unit.position += unit.position.direction_to(waypoint) * step
+
+
+func _step_length(unit: Unit) -> float:
+	return unit.stats.move_speed / GameData.TICKS_PER_SECOND
