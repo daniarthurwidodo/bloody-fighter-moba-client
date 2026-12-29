@@ -24,11 +24,20 @@ fi
 
 mkdir -p "$PROJECT/build"
 "$GODOT" --headless --path "$PROJECT" --export-debug "$PRESET" "$APK"
-# The Godot export stops the adb server when it exits. Start it again.
-"$ADB" start-server
-"$ADB" wait-for-device
-"$ADB" logcat -c
-"$ADB" install -r "$APK"
+# The Godot export stops the adb server when it exits, sometimes after this script has
+# restarted it. Start it again and retry the install.
+INSTALL_ATTEMPTS=3
+RETRY_PAUSE_SECONDS=3
+for attempt in $(seq 1 "$INSTALL_ATTEMPTS"); do
+  if "$ADB" start-server && "$ADB" wait-for-device && "$ADB" logcat -c && "$ADB" install -r "$APK"; then
+    break
+  fi
+  if [ "$attempt" -eq "$INSTALL_ATTEMPTS" ]; then
+    echo "run-android.sh: install failed after $INSTALL_ATTEMPTS attempts." >&2
+    exit 1
+  fi
+  sleep "$RETRY_PAUSE_SECONDS"
+done
 "$ADB" shell am start -n "$PACKAGE/$ACTIVITY"
 sleep "$WAIT_SECONDS"
 

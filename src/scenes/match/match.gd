@@ -2,7 +2,6 @@ extends Node3D
 ## One local match. Owns the sim, runs its ticks, and keeps one view per unit.
 
 const MATCH_SEED: int = 20261229
-const MAX_TICKS_PER_FRAME: int = 5
 
 var _sim: Sim
 var _views: Dictionary = {}
@@ -24,13 +23,12 @@ func _process(delta: float) -> void:
 	_run_ticks(delta)
 	_sync_views()
 	_hud.show_sim(_sim)
-	_follow_hero(delta)
 
 
 func _run_ticks(delta: float) -> void:
 	_tick_budget += delta * GameData.TICKS_PER_SECOND
-	var ticks_due: int = mini(int(_tick_budget), MAX_TICKS_PER_FRAME)
-	_tick_budget = 0.0 if ticks_due == MAX_TICKS_PER_FRAME else _tick_budget - ticks_due
+	var ticks_due: int = mini(int(_tick_budget), GameData.MAX_TICKS_PER_FRAME)
+	_tick_budget = 0.0 if ticks_due == GameData.MAX_TICKS_PER_FRAME else _tick_budget - ticks_due
 	for i in ticks_due:
 		_sim.tick()
 
@@ -50,6 +48,9 @@ func _add_view(unit: Unit) -> void:
 	add_child(view)
 	view.bind(unit)
 	_views[unit] = view
+	if unit == _hero:
+		_rig.target = view
+		_rig.snap_to_target()
 
 
 func _build_world() -> void:
@@ -75,7 +76,3 @@ func _add_joystick() -> void:
 func _on_move_direction_changed(direction: Vector2) -> void:
 	_sim.submit(MoveCommand.new(_hero, direction))
 
-
-func _follow_hero(delta: float) -> void:
-	if _views.has(_hero):
-		_rig.follow(_views[_hero].position, delta)

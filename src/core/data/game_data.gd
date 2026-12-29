@@ -3,6 +3,8 @@ extends RefCounted
 ## Tunable numbers. Starting values, change here only.
 
 const TICKS_PER_SECOND: int = 20
+## The match runs at most this many ticks in one frame to catch up, so a slow frame cannot snowball.
+const MAX_TICKS_PER_FRAME: int = 5
 
 ## The team the player controls.
 const HUMAN_TEAM: Team.Id = Team.Id.BLUE

@@ -2,6 +2,9 @@ class_name MatchHud
 extends CanvasLayer
 ## Shows match time and the result. Reads the sim, never changes it.
 
+const TEXT_FPS: String = "%d FPS"
+const FONT_SIZE_FPS: int = 20
+const FPS_TOP_OFFSET: float = 48.0
 const TEXT_TIME: String = "%02d:%02d"
 const TEXT_VICTORY: String = "VICTORY"
 const TEXT_DEFEAT: String = "DEFEAT"
@@ -12,11 +15,14 @@ const MARGIN: float = 24.0
 
 var _time_label: Label
 var _result_label: Label
+var _fps_label: Label
 
 
 func _ready() -> void:
 	_time_label = _make_label(FONT_SIZE_TIME)
 	_time_label.position = Vector2(MARGIN, MARGIN)
+	_fps_label = _make_label(FONT_SIZE_FPS)
+	_fps_label.position = Vector2(MARGIN, MARGIN + FPS_TOP_OFFSET)
 	_result_label = _make_label(FONT_SIZE_RESULT)
 	_result_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_result_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -27,10 +33,15 @@ func show_sim(sim: Sim) -> void:
 	var seconds: int = sim.tick_count / GameData.TICKS_PER_SECOND
 	_time_label.text = TEXT_TIME % [seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE]
 	_result_label.text = _result_text(sim)
+	_fps_label.text = TEXT_FPS % Engine.get_frames_per_second()
 
 
 func result_text() -> String:
 	return _result_label.text
+
+
+func fps_text() -> String:
+	return _fps_label.text
 
 
 func time_text() -> String:

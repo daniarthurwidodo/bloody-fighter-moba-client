@@ -41,3 +41,9 @@ func _ended_sim(winner: Team.Id) -> Sim:
 	var sim: Sim = Sim.new(SEED)
 	sim.end_match(winner)
 	return sim
+
+
+func test_fps_is_shown_as_a_number_with_unit() -> void:
+	var hud: MatchHud = _make_hud()
+	hud.show_sim(Sim.new(SEED))
+	assert_true(hud.fps_text().ends_with("FPS"))
