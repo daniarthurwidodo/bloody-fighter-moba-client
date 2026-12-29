@@ -37,7 +37,7 @@ const HERO_HP: int = 800
 const HERO_DAMAGE: int = 60
 const HERO_RANGE: float = 2.5
 const HERO_COOLDOWN_TICKS: int = 15
-const HERO_MOVE_SPEED: float = 6.5
+const HERO_MOVE_SPEED: float = 9.0
 const HERO_RESPAWN_TICKS: int = 200
 const HERO_BASE_HEAL_PER_TICK: int = 4
 

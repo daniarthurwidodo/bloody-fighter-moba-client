@@ -23,3 +23,16 @@ Stat values live in `src/core/data/`. Starting values are tunable.
 - Given a minion and an enemy minion in range, When the sim ticks, Then the minion does not move and attacks when its cooldown ends.
 - Given a unit with `hp` at 0 or less, When cleanup runs, Then the unit is removed from the sim.
 - Given an attack, When damage applies, Then `hp` goes down by `attack_damage` and never below 0.
+
+## Speed table
+Source: `src/core/data/game_data.gd`. The sim runs 20 ticks per second. The lane is 120 units long.
+
+| Unit | Move speed (units/s) | Move per tick | Time to cross the lane | Attack interval | Damage per second |
+|---|---|---|---|---|---|
+| Hero | 9.0 | 0.45 | 13.3 s | 0.75 s (15 ticks) | 80 |
+| Melee minion | 5.0 | 0.25 | 24.0 s | 1.00 s (20 ticks) | 20 |
+| Ranged minion | 5.0 | 0.25 | 24.0 s | 1.25 s (25 ticks) | 20 |
+| Tower | 0 | 0 | not applicable | 1.50 s (30 ticks) | 60 |
+| Base | 0 | 0 | not applicable | no attack | 0 |
+
+Hero attack range 2.5 units. Melee minion 2.0. Ranged minion 7.0. Tower 10.0.

@@ -16,7 +16,7 @@ Values are **draft defaults**, chosen to unblock the build. All are tunable in `
 | Attack damage | 60 |
 | Attack range | 2.5 |
 | Attack cooldown | 15 ticks |
-| Move speed | 6.5 units per second |
+| Move speed | 9.0 units per second |
 | Respawn time | 200 ticks (10 s), fixed |
 
 ## Rules

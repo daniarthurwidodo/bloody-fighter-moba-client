@@ -28,7 +28,7 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - 2026-12-29: T01 to T11 done. `scripts/run-android.sh` exports, installs and launches on the emulator. T12 (heroes) is blocked until the hero spec is written.
 
 - 2026-12-29: OOP rules added to `AGENTS.md`. Sim runs an injectable `SimSystem` pipeline (`SimPipeline`). Protection is one `ProtectionRule` class per kind. `Unit.hp` is read-only. New tick steps are new `SimSystem` classes.
-- 2026-12-29: Hero defaults approved by user (HP 800, damage 60, range 2.5, cooldown 15, speed 6.5, respawn 200 ticks). Heroes auto-attack. Skills are T17 (blocked on spec).
+- 2026-12-29: Hero defaults approved by user (HP 800, damage 60, range 2.5, cooldown 15, speed 6.5, respawn 200 ticks). Speed changed to 9.0 by user request on 2026-12-29. Heroes auto-attack. Skills are T17 (blocked on spec).
 
 - 2026-12-29: T13 and T19 done (move stick `MoveStick`, `MoveCommand`, camera follow with sensitivity, FPS label). 60 FPS minimum is a target for real phones. The emulator cannot prove it. Godot 4.8 has a built-in `VirtualJoystick`, so do not use that class name.
 
