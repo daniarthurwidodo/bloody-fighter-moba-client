@@ -8,7 +8,7 @@ func run(sim: Sim) -> void:
 		return
 	for team in MapBuilder.TEAMS:
 		if not _has_base(sim.units, team):
-			sim.end_match(_other_team(team))
+			sim.end_match(Team.opponent(team))
 			return
 
 
@@ -18,6 +18,3 @@ func _has_base(units: Array[Unit], team: Team.Id) -> bool:
 			return true
 	return false
 
-
-func _other_team(team: Team.Id) -> Team.Id:
-	return Team.Id.RED if team == Team.Id.BLUE else Team.Id.BLUE

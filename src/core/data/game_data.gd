@@ -39,6 +39,15 @@ const HERO_RANGE: float = 2.5
 const HERO_COOLDOWN_TICKS: int = 15
 const HERO_MOVE_SPEED: float = 6.5
 const HERO_RESPAWN_TICKS: int = 200
+const HERO_BASE_HEAL_PER_TICK: int = 4
+
+## Heal zone around the own base.
+const BASE_HEAL_RADIUS: float = 6.0
+
+## Hero bots: retreat below the first ratio, go back at or above the second.
+const BOT_RETREAT_HP_RATIO: float = 0.3
+const BOT_RESUME_HP_RATIO: float = 0.7
+const BOT_ARRIVE_DISTANCE: float = 3.0
 
 
 static func melee_minion_stats() -> UnitStats:
@@ -90,4 +99,5 @@ static func hero_stats() -> UnitStats:
 	stats.attack_cooldown_ticks = HERO_COOLDOWN_TICKS
 	stats.move_speed = HERO_MOVE_SPEED
 	stats.respawn_ticks = HERO_RESPAWN_TICKS
+	stats.base_heal_per_tick = HERO_BASE_HEAL_PER_TICK
 	return stats

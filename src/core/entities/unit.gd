@@ -20,6 +20,9 @@ var path: PackedVector2Array = PackedVector2Array()
 var path_index: int = 0
 ## Heroes: where the player or bot is steering, length 0 to 1. Zero means standing still.
 var move_direction: Vector2 = Vector2.ZERO
+var is_bot: bool = false
+## Heroes: the unit the player ordered us to attack. The hero hits only this one while it is a legal target.
+var focus_target: Unit
 
 
 func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -> void:
@@ -49,6 +52,8 @@ func is_dead() -> bool:
 
 
 func set_move_direction(direction: Vector2) -> void:
+	if direction != Vector2.ZERO:
+		focus_target = null
 	move_direction = direction.limit_length(1.0)
 
 
@@ -60,6 +65,18 @@ func distance_to(other: Unit) -> float:
 	return position.distance_to(other.position)
 
 
+func hp_ratio() -> float:
+	return float(_hp) / stats.max_hp
+
+
+func heal(amount: int) -> void:
+	if amount < 0:
+		Log.error(LOG_TAG, "negative heal rejected: %d" % amount)
+		return
+	if not is_dead():
+		_hp = mini(_hp + amount, stats.max_hp)
+
+
 func can_respawn() -> bool:
 	return stats.respawn_ticks > 0
 
@@ -69,3 +86,4 @@ func respawn() -> void:
 	position = spawn_position
 	cooldown_ticks_left = 0
 	move_direction = Vector2.ZERO
+	focus_target = null

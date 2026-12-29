@@ -67,3 +67,52 @@ func _make_rig(target_x: float) -> CameraRig:
 	target.position.x = target_x
 	rig.target = target
 	return rig
+
+
+func test_camera_is_orthographic_for_an_isometric_look() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	var camera: Camera3D = rig.get_node("Camera") as Camera3D
+	assert_eq(camera.projection, Camera3D.PROJECTION_ORTHOGONAL)
+
+
+func test_camera_looks_down_at_fixed_pitch_and_yaw() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	assert_almost_eq(rig.rotation_degrees.x, CameraRig.PITCH_DEGREES, 0.001)
+	assert_almost_eq(rig.rotation_degrees.y, CameraRig.YAW_DEGREES, 0.001)
+
+
+func test_yaw_in_radians_matches_the_rig() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	assert_almost_eq(rig.yaw_radians(), deg_to_rad(CameraRig.YAW_DEGREES), 0.0001)
+
+
+func test_rig_follows_target_depth_too() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	rig.target.position.z = 5.0
+	for i in MANY_FRAMES:
+		rig.advance(FRAME)
+	assert_almost_eq(rig.position.z, 5.0, 0.01)
+
+
+func test_rig_depth_stays_inside_the_limit() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	rig.target.position.z = OUTSIDE_X
+	for i in MANY_FRAMES:
+		rig.advance(FRAME)
+	assert_lte(rig.position.z, CameraRig.FOLLOW_LIMIT_Z + 0.01)
+
+
+func test_screen_center_looks_at_the_rig_position() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	var center: Vector2 = get_viewport().get_visible_rect().size / 2.0
+	var point: Variant = rig.screen_to_ground(center)
+	assert_almost_eq((point as Vector2).x, rig.position.x, 0.01)
+	assert_almost_eq((point as Vector2).y, rig.position.z, 0.01)
+
+
+func test_screen_right_is_the_diagonal_right_on_the_ground() -> void:
+	var rig: CameraRig = _make_rig(0.0)
+	var center: Vector2 = get_viewport().get_visible_rect().size / 2.0
+	var point: Vector2 = rig.screen_to_ground(center + Vector2(100.0, 0.0)) as Vector2
+	assert_gt(point.x, 0.0)
+	assert_lt(point.y, 0.0)

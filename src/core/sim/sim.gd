@@ -13,7 +13,7 @@ var is_map_loaded: bool = false
 var winner: Team.Id = Team.Id.NONE
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _systems: Array[SimSystem]
-var _pending_commands: Array[MoveCommand] = []
+var _pending_commands: Array[Command] = []
 
 
 func _init(seed_value: int, systems: Array[SimSystem] = SimPipeline.default_systems()) -> void:
@@ -33,16 +33,16 @@ func add_unit(unit: Unit) -> void:
 	units.append(unit)
 
 
-func submit(command: MoveCommand) -> void:
-	if command.unit == null:
-		Log.error(LOG_TAG, "move command without a unit ignored")
+func submit(command: Command) -> void:
+	if not command.is_valid():
+		Log.error(LOG_TAG, "invalid command ignored: %s" % command.get_script().get_global_name())
 		return
 	_pending_commands.append(command)
 
 
 ## Returns the pending commands and clears the queue.
-func take_commands() -> Array[MoveCommand]:
-	var taken: Array[MoveCommand] = _pending_commands
+func take_commands() -> Array[Command]:
+	var taken: Array[Command] = _pending_commands
 	_pending_commands = []
 	return taken
 

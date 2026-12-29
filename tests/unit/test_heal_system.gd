@@ -79,10 +79,9 @@ func test_negative_heal_is_rejected_and_logged() -> void:
 	assert_eq(_errors.size(), 1)
 
 
+## No map: the heal rule only needs the base positions, and towers would shoot the test hero.
 func _map_sim() -> Sim:
-	var sim: Sim = Sim.new(SEED)
-	MapBuilder.populate(sim)
-	return sim
+	return Sim.new(SEED)
 
 
 func _add_hero(sim: Sim, position: Vector2) -> Unit:

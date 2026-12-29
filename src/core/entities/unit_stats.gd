@@ -15,3 +15,5 @@ var attack_cooldown_ticks: int = 0
 var move_speed: float = 0.0
 ## Heroes only: ticks a dead hero waits before it comes back. 0 means the unit does not respawn.
 var respawn_ticks: int = 0
+## HP gained each tick while standing at the own base. 0 means no base healing.
+var base_heal_per_tick: int = 0

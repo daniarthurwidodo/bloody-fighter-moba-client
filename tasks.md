@@ -12,7 +12,7 @@ Single task tracker for this project. Agents and humans update it in the same ch
 - Task flow and agent roles: see `AGENTS.md` (Spec → Test → Build → Review → Verify).
 
 ## Current
-**Next task: T14** (Bot state machine). Auto-run approved for T06 to T16 (see `MEMORY.md`).
+**Next task: T15** (Full 5v5 bot match test). Reference review (`docs/assets/image.png`) gave camera task T22 and HUD task T23, both wait for the user's choices. Auto-run approved for T06 to T16 (see `MEMORY.md`).
 
 ## M0 Setup
 | ID | Task | Status | Criteria | Evidence |
@@ -34,13 +34,17 @@ Single task tracker for this project. Agents and humans update it in the same ch
 | T11 | Android: fix Godot settings (`java_sdk_path`, debug keystore), export preset, run on `bfm-pixel` | DONE | `docs/android.md` | `scripts/run-android.sh` exit 0: app running, no errors in log. Screenshot at 01:10 shows lane scene. FPS not measured (software GPU) |
 | T18 | OOP refactor: system pipeline, `TargetSelector`, protection rules, read-only `hp`, `WorldBuilder` | DONE | `AGENTS.md` (OOP) | 83 of 83 tests pass before and after. Seam tests added first (3). Scene runs headless, no errors |
 | T19 | Camera sensitivity, frame-rate independent smoothing, FPS counter, sim tick budget guard | DONE | user request | 117 of 117 tests pass, test.sh exit 0. Sim tick avg 278 us, worst 713 us (allowed 2000 us). Emulator shows 18 to 26 FPS on a software GPU: the 60 FPS minimum is NOT verified, needs a real phone |
+| T20 | Isometric camera like Mobile Legends (orthographic, yaw 45, pitch -50), stick direction rotated by camera yaw | DONE | `gdd/07-controls-mobile.md` | 150 of 150 tests pass. Render check: diagonal lane, no skew (shot `shots-iso/f00000599.png`) |
+| T21 | PC controls: WASD/arrows move, left click enemy = attack order, 1 2 3 skill keys (log only until T17) | DONE | `gdd/07-controls-mobile.md` | 184 of 184 tests pass, test.sh exit 0. E2E scratch run with a real input event: W moves hero away from camera (-2.30, -2.30); click on enemy gives focus order, hero walks into range and kills it |
+| T22 | Camera tune to reference: perspective camera, pitch about 55, hero about 15% of screen height | BLOCKED | `gdd/07-controls-mobile.md` | Needs user choice (see GDD 07, Reference review) |
+| T23 | HUD layout to reference: minimap, score and timer top-center, KDA, attack and skill buttons, hero frames | BLOCKED | `gdd/07-controls-mobile.md` | Needs user choice (see GDD 07, Reference review) |
 
 ## M2 Heroes and bots
 | ID | Task | Status | Criteria | Evidence |
 |---|---|---|---|---|
 | T12 | Hero entity and respawn | DONE | `gdd/05-heroes.md` (draft defaults, user approved) | 80 of 80 tests pass, test.sh exit 0 |
 | T13 | Touch controls: joystick, move command, camera follow | DONE | `gdd/07-controls-mobile.md` | Core and math tests pass (see T19 count). Emulator: stick drag moved the hero, camera followed, no crash, stick inside the safe area (shots in session scratch) |
-| T14 | Bot state machine | TODO | `gdd/06-bots-ai.md` | — |
+| T14 | Bot state machine | DONE | `gdd/06-bots-ai.md` (defaults approved) | Brain, 4 states, `BotSystem`, `HealSystem` at base. 150 of 150 tests pass, test.sh exit 0 |
 | T15 | Full 5v5 bot match test | TODO | `gdd/06-bots-ai.md` | — |
 | T17 | Hero skills (3 per hero, cooldowns) | BLOCKED | `gdd/05-heroes.md` | Blocked: skill list not specified |
 
@@ -62,5 +66,17 @@ Single task tracker for this project. Agents and humans update it in the same ch
 - Godot 4.8 has a built-in `VirtualJoystick` class. Our stick is `MoveStick` to avoid the clash.
 - `run-android.sh` retries the install, because Godot's export can stop the adb server late.
 
-## Current task detail: T14
-Not started. Needs the bot spec in `gdd/06-bots-ai.md` (state machine: PUSH, FIGHT, RETREAT, RECALL, with the HP retreat threshold). The thresholds are not set. Draft defaults to confirm: retreat below 30% HP, return to PUSH at 70% HP.
+## Current task detail: T21
+Scope (my reading of the request, tell me if wrong):
+- `W A S D` (and arrow keys) move the hero. Screen up is away from the camera.
+- `1 2 3` are skill keys. Skills are not specified (T17), so the keys are wired and only log a message for now.
+- Left click on an enemy attacks it: the hero walks into range, then hits it. Moving with the keys or the stick cancels it. Left click on empty ground does nothing.
+- Commands become a small class family (`Command` base, `MoveCommand`, `AttackCommand`).
+
+Criteria:
+- Given a key press, When it is W/A/S/D, Then the move direction matches the camera view (W = away from the camera).
+- Given an enemy under the mouse, When the player clicks, Then the hero gets an attack order for it.
+- Given an attack order on a target out of range, When the sim ticks, Then the hero walks toward it, and attacks when in range.
+- Given an attack order, When the target dies, Then the order ends and the hero auto-attacks again.
+- Given an attack order, When the player moves with a key or the stick, Then the order is cancelled.
+- Given a click, When the ground point is found, Then it matches the point under the cursor in the isometric view.

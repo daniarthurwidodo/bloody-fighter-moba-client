@@ -15,7 +15,8 @@ static func populate(sim: Sim) -> void:
 	sim.is_map_loaded = true
 
 
-static func add_hero(sim: Sim, team: Team.Id) -> Unit:
+static func add_hero(sim: Sim, team: Team.Id, is_bot: bool = false) -> Unit:
 	var hero: Unit = Unit.new(team, LaneData.base_position(team), GameData.hero_stats())
+	hero.is_bot = is_bot
 	sim.add_unit(hero)
 	return hero

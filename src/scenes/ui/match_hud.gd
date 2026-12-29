@@ -5,6 +5,9 @@ extends CanvasLayer
 const TEXT_FPS: String = "%d FPS"
 const FONT_SIZE_FPS: int = 20
 const FPS_TOP_OFFSET: float = 48.0
+const TEXT_HINT: String = "WASD / arrows: move    Click an enemy: attack    1 2 3: skills (soon)"
+const FONT_SIZE_HINT: int = 20
+const HINT_BOTTOM_OFFSET: float = -16.0
 const TEXT_TIME: String = "%02d:%02d"
 const TEXT_VICTORY: String = "VICTORY"
 const TEXT_DEFEAT: String = "DEFEAT"
@@ -16,6 +19,7 @@ const MARGIN: float = 24.0
 var _time_label: Label
 var _result_label: Label
 var _fps_label: Label
+var _hint_label: Label
 
 
 func _ready() -> void:
@@ -23,6 +27,13 @@ func _ready() -> void:
 	_time_label.position = Vector2(MARGIN, MARGIN)
 	_fps_label = _make_label(FONT_SIZE_FPS)
 	_fps_label.position = Vector2(MARGIN, MARGIN + FPS_TOP_OFFSET)
+	_hint_label = _make_label(FONT_SIZE_HINT)
+	_hint_label.text = TEXT_HINT
+	_hint_label.visible = not OS.has_feature("mobile")
+	_hint_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_hint_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_hint_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint_label.offset_bottom = HINT_BOTTOM_OFFSET
 	_result_label = _make_label(FONT_SIZE_RESULT)
 	_result_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_result_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -38,6 +49,10 @@ func show_sim(sim: Sim) -> void:
 
 func result_text() -> String:
 	return _result_label.text
+
+
+func hint_text() -> String:
+	return _hint_label.text
 
 
 func fps_text() -> String:

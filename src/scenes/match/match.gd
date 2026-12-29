@@ -63,6 +63,7 @@ func _build_world() -> void:
 	_hud = MatchHud.new()
 	add_child(_hud)
 	_add_joystick()
+	_add_pc_input()
 
 
 func _add_joystick() -> void:
@@ -74,5 +75,27 @@ func _add_joystick() -> void:
 
 
 func _on_move_direction_changed(direction: Vector2) -> void:
-	_sim.submit(MoveCommand.new(_hero, direction))
+	var world_direction: Vector2 = CameraMath.screen_to_world_direction(direction, _rig.yaw_radians())
+	_sim.submit(MoveCommand.new(_hero, world_direction))
 
+
+
+func _add_pc_input() -> void:
+	var pc_input: PcInput = PcInput.new()
+	add_child(pc_input)
+	pc_input.direction_changed.connect(_on_move_direction_changed)
+	pc_input.attack_clicked.connect(_on_attack_clicked)
+	pc_input.skill_pressed.connect(_on_skill_pressed)
+
+
+func _on_attack_clicked(screen_position: Vector2) -> void:
+	var point: Variant = _rig.screen_to_ground(screen_position)
+	if point == null:
+		return
+	var enemy: Unit = PickMath.pick_enemy(point, _sim.units, GameData.HUMAN_TEAM)
+	if enemy != null:
+		_sim.submit(AttackCommand.new(_hero, enemy))
+
+
+func _on_skill_pressed(slot: int) -> void:
+	Log.info("input", "skill %d pressed, skills are not built yet" % slot)

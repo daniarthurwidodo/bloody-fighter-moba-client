@@ -1,6 +1,7 @@
 class_name MovementSystem
 extends SimSystem
-## Units with a steering direction (heroes) move by it. Others walk their path.
+## Units with a steering direction (heroes) move by it. A unit with an attack order walks to its target.
+## Others walk their path.
 ## A path walker with a target in range stands still.
 
 
@@ -15,7 +16,19 @@ func _move_unit(unit: Unit, units: Array[Unit]) -> void:
 	if unit.move_direction != Vector2.ZERO:
 		unit.position += unit.move_direction * _step_length(unit)
 		return
+	var focus: Unit = TargetSelector.valid_focus(unit, units)
+	if focus != null:
+		_chase(unit, focus)
+		return
 	_follow_path(unit, units)
+
+
+## Walk toward the ordered target, and stop as soon as it is in range.
+func _chase(unit: Unit, focus: Unit) -> void:
+	var gap: float = unit.distance_to(focus) - unit.stats.attack_range
+	if gap <= 0.0:
+		return
+	unit.position += unit.position.direction_to(focus.position) * minf(gap, _step_length(unit))
 
 
 func _follow_path(unit: Unit, units: Array[Unit]) -> void:

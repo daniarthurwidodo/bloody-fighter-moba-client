@@ -37,3 +37,26 @@ func test_sensitivity_is_clamped_to_its_range() -> void:
 
 func test_negative_delta_is_treated_as_zero() -> void:
 	assert_eq(CameraMath.follow_weight(-1.0, SMOOTHING, 1.0), 0.0)
+
+
+func test_no_yaw_leaves_direction_unchanged() -> void:
+	assert_eq(CameraMath.screen_to_world_direction(Vector2.UP, 0.0), Vector2.UP)
+
+
+func test_screen_up_points_where_the_camera_looks() -> void:
+	# Camera turned 90 degrees to the left looks along -x. Screen up must go that way.
+	var result: Vector2 = CameraMath.screen_to_world_direction(Vector2.UP, deg_to_rad(90.0))
+	assert_almost_eq(result.x, -1.0, EPSILON)
+	assert_almost_eq(result.y, 0.0, EPSILON)
+
+
+func test_diagonal_camera_turns_screen_right_into_a_diagonal() -> void:
+	var result: Vector2 = CameraMath.screen_to_world_direction(Vector2.RIGHT, deg_to_rad(45.0))
+	assert_almost_eq(result.x, cos(deg_to_rad(45.0)), EPSILON)
+	assert_almost_eq(result.y, -sin(deg_to_rad(45.0)), EPSILON)
+
+
+func test_rotation_keeps_stick_strength() -> void:
+	var stick: Vector2 = Vector2(0.3, -0.4)
+	var result: Vector2 = CameraMath.screen_to_world_direction(stick, deg_to_rad(45.0))
+	assert_almost_eq(result.length(), stick.length(), EPSILON)

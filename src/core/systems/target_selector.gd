@@ -1,6 +1,17 @@
 class_name TargetSelector
 extends RefCounted
-## Picks who a unit would attack now. Pure: it changes nothing.
+## Picks who a unit would attack now. The only change it makes: it drops a focus target that is no longer legal.
+
+
+## The target the player ordered, if it is still a legal target. Otherwise clears the order and gives null.
+static func valid_focus(attacker: Unit, units: Array[Unit]) -> Unit:
+	var focus: Unit = attacker.focus_target
+	if focus == null:
+		return null
+	if CombatRules.can_attack(attacker, focus, units):
+		return focus
+	attacker.focus_target = null
+	return null
 
 
 ## Lowest kind first (see `UnitStats.Kind`), then closest. Ties keep list order.

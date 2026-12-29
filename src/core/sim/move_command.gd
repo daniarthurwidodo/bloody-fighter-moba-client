@@ -1,11 +1,14 @@
 class_name MoveCommand
-extends RefCounted
-## "Move this unit this way." Human input and bots both send this. Zero direction means stop.
+extends Command
+## "Steer this unit this way." Zero direction means stop moving.
 
-var unit: Unit
 var direction: Vector2
 
 
 func _init(target_unit: Unit, move_direction: Vector2) -> void:
-	unit = target_unit
+	super(target_unit)
 	direction = move_direction
+
+
+func apply(_sim: Sim) -> void:
+	unit.set_move_direction(direction)

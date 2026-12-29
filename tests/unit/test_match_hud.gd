@@ -47,3 +47,8 @@ func test_fps_is_shown_as_a_number_with_unit() -> void:
 	var hud: MatchHud = _make_hud()
 	hud.show_sim(Sim.new(SEED))
 	assert_true(hud.fps_text().ends_with("FPS"))
+
+
+func test_controls_hint_names_the_pc_keys() -> void:
+	var hud: MatchHud = _make_hud()
+	assert_true(hud.hint_text().contains("WASD"))
