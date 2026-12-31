@@ -34,7 +34,7 @@ func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -
 
 
 func attack(target: Unit) -> void:
-	target.take_damage(stats.attack_damage)
+	target.take_damage(DamageRules.damage_dealt(stats, target.stats))
 
 
 func take_damage(amount: int) -> void:

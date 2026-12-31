@@ -97,6 +97,8 @@ Three lessons from these nine rows, all used in section 4:
 The charts for these numbers were drawn in the session (win rate bars, ban rate bars, gold per stat bars).
 
 ## 4. Algorithm A: hero balancing
+**Built (T26).** The build spec is `11-hero-balancing.md`. It differs from the steps below: win rate is centred on 50% (not the role mean), the stat step scales back only when power leaves the ±5% band, and the loop takes match results from an injected evaluator.
+
 Goal: one loop that finds heroes that are too strong or too weak, and moves their stats a small, safe step. Runs on our deterministic sim (same seed, same result).
 
 ### Step 1. Power score (static, cheap)
@@ -113,7 +115,7 @@ Shrink the win rate so a tiny sample cannot move it (Bayesian shrinkage, prior =
 ```
 wr_shrunk = (wins + 0.5 * K) / (n + K)          K = 400  (Counterwatch value; tune for our sim)
 ```
-Example from that source: 60% over 20 games becomes about 50.9%.
+Example: 60% over 20 games (12 wins) becomes 212 / 420, about 50.5%. (An earlier draft said 50.9%, which needs K = 200.)
 
 ### Step 3. Classify with three signals
 Use control limits, not fixed numbers: `mean ± 0.3 * sigma` over all heroes of the same role (from the academic scheme).
@@ -147,6 +149,8 @@ Damage type is a team-level balance lever, because one enemy defense stack count
 Bots play poorly; their win rates measure *bot* strength. Treat the loop as a smoke test for broken heroes. Real balance needs human match data (backend, later).
 
 ## 5. Algorithm B: build our own hero spec
+**Built (T25).** The build spec is `10-hero-generator.md`. See "As built" below for the differences.
+
 Goal: make a new hero from a role, a lane and a seed, and get a valid spec every time. Pure function, no `randf()` without the sim seed.
 
 ### Inputs
@@ -307,7 +311,7 @@ Only one number series is reliable enough to chart: Turtle 60, 70, 80 gold. Not 
 - Given a role, lane and seed, When the generator runs twice, Then both specs are identical.
 - Given any generated spec, When its power is computed, Then it is within 5% of the budget.
 - Given a spec whose lane fit is below 0.5, When it is requested for that lane, Then the generator retries with the next seed, and fails with an error log after 10 tries.
-- Given a hero with 60% wins over 20 games, When shrinkage runs with K = 400, Then the win rate is about 50.9%.
+- Given a hero with 60% wins over 20 games, When shrinkage runs with K = 400, Then the win rate is 212 / 420, about 50.5%.
 - Given a hero above the nerf limit, When one balance round runs, Then its stats drop by at most 5% and its power stays within budget.
 - Given an enemy minion and a hero that lands the last hit, When the minion dies, Then the killer gains the full minion gold and nearby enemy heroes gain the share.
 - Given the same seed, When two matches run, Then every hero has the same gold at every tick.

@@ -33,6 +33,9 @@ const TOWER_COOLDOWN_TICKS: int = 30
 
 const BASE_HP: int = 3000
 
+## An attack range at or above this is a ranged attack, below it is melee.
+const RANGED_MIN_RANGE: float = 3.5
+
 const HERO_HP: int = 800
 const HERO_DAMAGE: int = 60
 const HERO_RANGE: float = 2.5
@@ -100,4 +103,21 @@ static func hero_stats() -> UnitStats:
 	stats.move_speed = HERO_MOVE_SPEED
 	stats.respawn_ticks = HERO_RESPAWN_TICKS
 	stats.base_heal_per_tick = HERO_BASE_HEAL_PER_TICK
+	return stats
+
+
+## A hero built from a generated spec. Returns null and logs an error when the spec cannot attack.
+static func hero_stats_from_spec(spec: HeroSpec) -> UnitStats:
+	if spec.attack_speed <= 0.0:
+		Log.error("game_data", "hero spec has no attack speed (role %d, seed %d)" % [spec.role, spec.rng_seed])
+		return null
+	var stats: UnitStats = hero_stats()
+	stats.max_hp = roundi(spec.max_hp)
+	stats.attack_damage = roundi(spec.physical_attack + spec.magic_power)
+	stats.attack_range = spec.attack_range
+	stats.attack_cooldown_ticks = maxi(roundi(TICKS_PER_SECOND / spec.attack_speed), 1)
+	stats.move_speed = spec.move_speed
+	stats.damage_type = spec.damage_type
+	stats.physical_defense = spec.physical_defense
+	stats.magic_defense = spec.magic_defense
 	return stats

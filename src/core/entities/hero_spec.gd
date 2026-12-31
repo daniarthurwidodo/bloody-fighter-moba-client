@@ -34,6 +34,30 @@ var move_speed: float = 0.0
 var utility: float = 0.0
 
 
+func copy() -> HeroSpec:
+	var other: HeroSpec = HeroSpec.new()
+	other.role = role
+	other.lane = lane
+	other.specialties = specialties.duplicate()
+	other.damage_type = damage_type
+	other.rng_seed = rng_seed
+	other.budget = budget
+	other.max_hp = max_hp
+	other.physical_defense = physical_defense
+	other.magic_defense = magic_defense
+	other.physical_attack = physical_attack
+	other.magic_power = magic_power
+	other.attack_speed = attack_speed
+	other.attack_range = attack_range
+	other.move_speed = move_speed
+	other.utility = utility
+	return other
+
+
+func attack_type() -> UnitStats.AttackType:
+	return UnitStats.attack_type_for_range(attack_range)
+
+
 func ehp_physical() -> float:
 	return max_hp * (DEFENSE_SCALE + physical_defense) / DEFENSE_SCALE
 

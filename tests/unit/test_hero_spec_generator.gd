@@ -157,3 +157,13 @@ func test_mixed_hero_budget_is_ten_percent_lower() -> void:
 func test_defense_splits_evenly_between_types() -> void:
 	var spec: HeroSpec = HeroSpecGenerator.generate(_request(HeroSpec.Role.TANK))
 	assert_almost_eq(spec.physical_defense, spec.magic_defense, 0.001)
+
+
+func test_marksman_and_mage_are_ranged_and_fighter_tank_assassin_are_melee() -> void:
+	var ranged: Array[int] = [HeroSpec.Role.MARKSMAN, HeroSpec.Role.MAGE]
+	var melee: Array[int] = [HeroSpec.Role.FIGHTER, HeroSpec.Role.TANK, HeroSpec.Role.ASSASSIN]
+	for rng_seed: int in SEED_COUNT:
+		for role: int in ranged:
+			assert_eq(HeroSpecGenerator.generate(_request(role, rng_seed)).attack_type(), UnitStats.AttackType.RANGED, "role %d seed %d" % [role, rng_seed])
+		for role: int in melee:
+			assert_eq(HeroSpecGenerator.generate(_request(role, rng_seed)).attack_type(), UnitStats.AttackType.MELEE, "role %d seed %d" % [role, rng_seed])
