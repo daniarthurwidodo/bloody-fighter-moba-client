@@ -47,6 +47,8 @@ Single task tracker for this project. Agents and humans update it in the same ch
 | T14 | Bot state machine | DONE | `gdd/06-bots-ai.md` (defaults approved) | Brain, 4 states, `BotSystem`, `HealSystem` at base. 150 of 150 tests pass, test.sh exit 0 |
 | T15 | Full 5v5 bot match test | TODO | `gdd/06-bots-ai.md` | — |
 | T17 | Hero skills (3 per hero, cooldowns) | BLOCKED | `gdd/05-heroes.md` | Blocked: skill list not specified |
+| T24 | Research: MLBB heroes, roles, lanes, items, gold. Design balance, gold and hero-spec algorithms (doc only) | DONE | `gdd/09-hero-research.md` | Doc written. No code changed. Data: 134 heroes (role, lane, win/pick/ban) in `docs/data/mlbb-heroes.csv`. Base stat and item tables not reached (wiki 402, list API has no stat fields). Build tasks wait for user choices (doc section 6) |
+| T25 | Hero spec generator: role, lane, specialties, damage type, seed gives a hero spec (core only, not yet in matches) | DONE | `gdd/09-hero-research.md` section 5 and 8 | `scripts/test.sh` exit 0, 214 of 214 tests pass (25 new). Sample at seed 1: fighter HP 782, attack 62. Data is design estimate, not MLBB stats. Not wired to `GameData.hero_stats()` yet |
 
 ## M3 Polish
 | ID | Task | Status | Criteria | Evidence |

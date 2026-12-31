@@ -39,3 +39,4 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - Reference image `docs/assets/image.png` (Mobile Legends): camera is perspective, not orthographic. Review and open decisions are in GDD 07.
 - Warning check (2026-12-29): test.sh loads all src scripts with --debug and fails on WARNING. Silence an intended warning with @warning_ignore_start/_restore around the lines, not on the function.
 - Phone: Galaxy A13 SM-A135F, serial RR8T606TD7K, Android 14, 32-bit only (armeabi-v7a), Mali-G52, 60 Hz. Export preset builds both ABIs. Idle scene 59-60 FPS (2026-12-29).
+- 2026-12-31: Hero spec generator built from design-estimate tables (no MLBB base stats: wiki 402, list API has none). Core only, not wired to matches. See `docs/gdd/09-hero-research.md` section 5 "As built".

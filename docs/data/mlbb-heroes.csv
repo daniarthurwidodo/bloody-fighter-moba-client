@@ -1,0 +1,135 @@
+id,name,roles,lanes,win_pct,pick_pct,ban_pct
+1,Miya,Marksman,Gold Lane,48.96,2.10,2.40
+2,Balmond,Fighter,Jungle/Exp Lane,44.61,0.54,0.33
+3,Saber,Assassin,Jungle/Roam,50.66,1.26,35.75
+4,Alice,Tank/Mage,Exp Lane/Jungle,51.05,0.73,12.33
+5,Nana,Mage,Mid Lane,46.81,1.42,2.27
+6,Tigreal,Tank,Roam,44.96,2.03,6.17
+7,Alucard,Fighter/Assassin,Jungle,49.29,0.44,0.25
+8,Karina,Assassin,Jungle,48.36,0.96,11.27
+9,Akai,Tank,Roam,50.04,0.29,0.75
+10,Franco,Tank,Roam,43.84,1.17,3.45
+11,Bane,Fighter/Mage,Jungle/Exp Lane,53.56,0.34,0.26
+12,Bruno,Marksman,Gold Lane,55.99,0.95,3.06
+13,Clint,Marksman,Gold Lane,50.20,0.71,0.57
+14,Rafaela,Support,Roam,55.24,0.71,5.77
+15,Eudora,Mage,Mid Lane,49.96,1.66,25.10
+16,Zilong,Fighter/Assassin,Exp Lane,47.72,1.53,1.57
+17,Fanny,Assassin,Jungle,43.24,0.62,2.02
+18,Layla,Marksman,Gold Lane,48.72,1.19,0.93
+19,Minotaur,Tank/Support,Roam,55.31,0.88,8.24
+20,Lolita,Support/Tank,Roam,55.86,0.07,0.18
+21,Hayabusa,Assassin,Jungle,48.54,0.75,1.30
+22,Freya,Fighter,Exp Lane/Jungle,49.40,0.80,8.43
+23,Gord,Mage,Mid Lane,52.29,0.51,0.38
+24,Natalia,Assassin,Jungle/Roam,51.27,0.33,2.14
+25,Kagura,Mage,Mid Lane,51.54,0.64,0.97
+26,Chou,Fighter,Exp Lane/Roam,45.04,1.02,2.87
+27,Sun,Fighter,Exp Lane/Jungle,52.01,1.51,44.71
+28,Alpha,Fighter,Jungle/Exp Lane,47.78,1.11,0.54
+29,Ruby,Fighter,Exp Lane,50.77,0.37,0.40
+30,Yi Sun-shin,Assassin/Marksman,Jungle,50.61,1.12,2.10
+31,Moskov,Marksman,Gold Lane,50.10,0.80,0.24
+32,Johnson,Tank/Support,Roam,49.16,0.83,1.92
+33,Cyclops,Mage,Mid Lane,51.72,0.63,0.33
+34,Estes,Support,Roam,52.17,0.59,46.22
+35,Hilda,Fighter/Tank,Roam/Exp Lane,50.12,0.58,10.51
+36,Aurora,Mage,Mid Lane,48.49,0.75,0.37
+37,Lapu-Lapu,Fighter,Exp Lane,49.90,0.48,0.41
+38,Vexana,Mage,Mid Lane,48.98,1.23,0.68
+39,Roger,Fighter/Marksman,Jungle,50.16,0.22,0.07
+40,Karrie,Marksman,Gold Lane,50.65,0.81,1.32
+41,Gatotkaca,Tank/Fighter,Roam/Exp Lane,44.71,0.47,0.26
+42,Harley,Assassin/Mage,Jungle/Mid Lane,47.82,0.76,1.83
+43,Irithel,Marksman,Gold Lane,52.98,0.40,0.23
+44,Grock,Tank/Fighter,Roam,46.90,0.34,0.62
+45,Argus,Fighter,Exp Lane,58.28,0.86,6.71
+46,Odette,Mage,Mid Lane,49.17,0.56,0.21
+47,Lancelot,Assassin,Jungle,46.08,0.91,1.29
+48,Diggie,Support,Roam,55.74,0.20,6.74
+49,Hylos,Tank,Roam,49.43,0.25,0.18
+50,Zhask,Mage,Mid Lane,52.36,0.32,0.32
+51,Helcurt,Assassin,Jungle/Roam,47.05,0.65,3.98
+52,Pharsa,Mage,Mid Lane,46.82,0.27,0.12
+53,Lesley,Marksman/Assassin,Gold Lane,48.63,2.28,10.25
+54,Jawhead,Fighter,Exp Lane/Roam,49.79,0.54,0.68
+55,Angela,Support,Roam,49.97,1.79,14.20
+56,Gusion,Assassin,Jungle/Mid Lane,48.16,1.26,2.79
+57,Valir,Mage,Mid Lane,53.43,1.19,5.12
+58,Martis,Fighter,Jungle/Exp Lane,46.83,0.64,0.48
+59,Uranus,Tank,Exp Lane,50.81,0.44,0.72
+60,Hanabi,Marksman,Gold Lane,52.22,2.41,2.88
+61,Chang'e,Mage,Mid Lane,47.73,0.54,0.21
+62,Kaja,Support,Roam,51.76,0.72,17.98
+63,Selena,Assassin/Mage,Mid Lane,50.21,1.02,1.92
+64,Aldous,Fighter,Exp Lane,53.07,0.61,0.96
+65,Claude,Marksman,Gold Lane,48.64,0.70,0.19
+66,Vale,Mage,Mid Lane,50.10,0.46,0.15
+67,Leomord,Fighter,Jungle,49.83,0.22,0.40
+68,Lunox,Mage,Mid Lane,52.16,0.70,1.98
+69,Hanzo,Assassin,Jungle,49.63,0.34,3.10
+70,Belerick,Tank,Roam,51.93,1.58,50.14
+71,Kimmy,Marksman/Mage,Mid Lane/Gold Lane,47.39,0.61,0.37
+72,Thamuz,Fighter,Exp Lane/Jungle,47.94,0.88,1.75
+73,Harith,Mage,Gold Lane,48.95,0.15,0.06
+74,Minsitthar,Fighter,Exp Lane,53.73,0.67,3.50
+75,Kadita,Mage/Assassin,Mid Lane,51.16,0.90,2.04
+76,Faramis,Support/Mage,Mid Lane/Roam,49.92,0.07,0.28
+77,Badang,Fighter,Roam/Exp Lane,50.06,1.28,4.37
+78,Khufra,Tank,Roam,56.32,0.51,4.72
+79,Granger,Marksman,Gold Lane,43.22,1.39,1.89
+80,Guinevere,Fighter,Exp Lane,52.81,1.42,6.66
+81,Esmeralda,Tank/Mage,Exp Lane,48.45,0.89,2.88
+82,Terizla,Fighter/Tank,Exp Lane,50.81,0.36,0.20
+83,X.Borg,Fighter,Exp Lane,50.52,0.50,1.38
+84,Ling,Assassin,Jungle,53.30,0.74,0.81
+85,Dyrroth,Fighter,Exp Lane/Jungle,46.84,1.53,1.30
+86,Lylia,Mage,Mid Lane,48.77,0.49,0.33
+87,Baxia,Tank,Jungle/Roam,47.38,0.08,0.14
+88,Masha,Fighter/Tank,Exp Lane,53.84,0.16,4.20
+89,Wanwan,Marksman,Gold Lane,49.93,0.25,0.43
+90,Silvanna,Fighter,Exp Lane,52.65,0.90,1.56
+91,Cecilion,Mage,Mid Lane,50.00,0.53,0.12
+92,Carmilla,Support/Tank,Roam,52.79,1.20,20.31
+93,Atlas,Tank,Roam,50.79,0.63,3.70
+94,Popol and Kupa,Marksman,Jungle/Gold Lane,55.65,0.46,0.54
+95,Yu Zhong,Fighter,Exp Lane,49.14,0.68,0.98
+96,Luo Yi,Mage,Mid Lane,47.04,0.13,0.05
+97,Benedetta,Assassin/Fighter,Exp Lane,52.02,0.43,0.49
+98,Khaleed,Fighter,Roam/Exp Lane,50.90,0.11,0.11
+99,Barats,Tank/Fighter,Exp Lane,49.97,0.31,0.59
+100,Brody,Marksman,Gold Lane,50.22,0.69,0.94
+101,Yve,Mage,Mid Lane,51.39,0.04,0.04
+102,Mathilda,Support/Assassin,Roam,47.31,0.21,0.92
+103,Paquito,Fighter/Assassin,Exp Lane/Jungle,50.33,1.02,5.06
+104,Gloo,Tank,Roam/Exp Lane,51.53,0.55,21.88
+105,Beatrix,Marksman,Gold Lane,49.88,0.65,0.51
+106,Phoveus,Fighter,Exp Lane,50.09,0.31,1.05
+107,Natan,Marksman,Gold Lane,52.61,0.56,0.45
+108,Aulus,Fighter,Jungle/Exp Lane,53.10,0.36,2.16
+109,Aamon,Assassin,Jungle,48.89,0.67,2.22
+110,Valentina,Mage,Mid Lane,43.97,0.16,0.11
+111,Edith,Tank/Marksman,Exp Lane,53.52,0.25,0.14
+112,Floryn,Support,Roam,55.77,1.00,17.92
+113,Yin,Fighter/Assassin,Jungle/Exp Lane,48.41,0.81,2.23
+114,Melissa,Marksman,Gold Lane,53.07,0.52,0.79
+115,Xavier,Mage,Mid Lane,52.23,1.99,4.03
+116,Julian,Assassin/Fighter,Jungle/Exp Lane,48.92,0.60,0.58
+117,Fredrinn,Tank/Fighter,Jungle,51.37,0.46,1.46
+118,Joy,Assassin,Jungle,50.60,0.26,0.95
+119,Novaria,Mage,Mid Lane,49.48,1.20,2.53
+120,Arlott,Fighter/Assassin,Exp Lane,48.62,0.50,0.84
+121,Ixia,Marksman,Gold Lane,49.39,0.80,0.70
+122,Nolan,Assassin,Jungle,46.61,1.20,22.93
+123,Cici,Fighter,Exp Lane,48.31,0.42,0.79
+124,Chip,Support/Tank,Roam,47.42,0.04,0.29
+125,Zhuxin,Mage,Mid Lane,49.81,0.14,0.23
+126,Suyou,Assassin/Fighter,Jungle,51.25,1.49,4.44
+127,Lukas,Fighter,Exp Lane/Jungle,51.98,0.77,15.11
+128,Kalea,Support/Fighter,Roam,50.14,0.46,7.09
+129,Zetian,Mage,Mid Lane,50.85,1.49,2.92
+130,Obsidia,Marksman,Gold Lane,50.76,1.70,37.62
+131,Sora,Fighter/Assassin,Exp Lane,49.65,0.74,4.70
+132,Marcel,Support,Roam,55.56,0.23,40.88
+133,Hirara,Assassin,Jungle,52.33,0.68,63.54
+134,Dori,Mage,Mid Lane,48.67,0.65,26.93

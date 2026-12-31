@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="341 -111 863 1063" width="2157" height="2657" font-family="Inter, Arial, sans-serif">
+  <title>Moba map (tidy)</title>
+  <g id="Trees" fill="#2E7D32" stroke="#1B5E20" stroke-width="1">
+      <circle cx="836.4" cy="-50.0" r="8.0"/>
+      <circle cx="852.8" cy="-43.1" r="9.2"/>
+      <circle cx="865.7" cy="-20.5" r="10.4"/>
+      <circle cx="882.8" cy="-13.4" r="8.6"/>
+      <circle cx="894.9" cy="9.0" r="9.8"/>
+      <circle cx="912.9" cy="16.4" r="8.0"/>
+      <circle cx="924.2" cy="38.4" r="9.2"/>
+      <circle cx="943.1" cy="46.3" r="10.4"/>
+      <circle cx="953.5" cy="67.8" r="8.6"/>
+      <circle cx="973.2" cy="76.3" r="9.8"/>
+      <circle cx="982.8" cy="97.1" r="8.0"/>
+      <circle cx="1003.3" cy="106.3" r="9.2"/>
+      <circle cx="1012.1" cy="126.4" r="10.4"/>
+      <circle cx="1033.3" cy="136.4" r="8.6"/>
+      <circle cx="1041.4" cy="155.7" r="9.8"/>
+      <circle cx="1063.2" cy="166.6" r="8.0"/>
+      <circle cx="1070.8" cy="184.9" r="9.2"/>
+      <circle cx="1093.0" cy="196.7" r="10.4"/>
+      <circle cx="1100.3" cy="214.2" r="8.6"/>
+      <circle cx="1122.8" cy="226.8" r="9.8"/>
+      <circle cx="1129.8" cy="243.5" r="8.0"/>
+      <circle cx="1152.4" cy="256.9" r="9.2"/>
+      <circle cx="1157.0" cy="274.8" r="10.4"/>
+      <circle cx="1173.3" cy="293.2" r="8.6"/>
+      <circle cx="1169.1" cy="314.2" r="9.8"/>
+      <circle cx="1176.2" cy="335.1" r="8.0"/>
+      <circle cx="1162.6" cy="354.8" r="9.2"/>
+      <circle cx="1160.5" cy="374.1" r="10.4"/>
+      <circle cx="1138.8" cy="388.5" r="8.6"/>
+      <circle cx="1131.9" cy="405.0" r="9.8"/>
+      <circle cx="1109.3" cy="417.8" r="8.0"/>
+      <circle cx="1102.1" cy="435.1" r="9.2"/>
+      <circle cx="1079.8" cy="447.1" r="10.4"/>
+      <circle cx="1072.3" cy="465.2" r="8.6"/>
+      <circle cx="1050.4" cy="476.4" r="9.8"/>
+      <circle cx="1042.4" cy="495.3" r="8.0"/>
+      <circle cx="1021.0" cy="505.6" r="9.2"/>
+      <circle cx="1012.5" cy="525.5" r="10.4"/>
+      <circle cx="991.7" cy="534.9" r="8.6"/>
+      <circle cx="982.4" cy="555.5" r="9.8"/>
+      <circle cx="962.4" cy="564.2" r="8.0"/>
+      <circle cx="952.3" cy="585.5" r="9.2"/>
+      <circle cx="933.2" cy="593.6" r="10.4"/>
+      <circle cx="922.2" cy="615.4" r="8.6"/>
+      <circle cx="903.9" cy="623.0" r="9.8"/>
+      <circle cx="892.0" cy="645.3" r="8.0"/>
+      <circle cx="874.6" cy="652.5" r="9.2"/>
+      <circle cx="861.9" cy="675.0" r="10.4"/>
+      <circle cx="845.3" cy="682.0" r="8.6"/>
+      <circle cx="831.7" cy="704.4" r="9.8"/>
+      <circle cx="813.1" cy="708.0" r="8.0"/>
+      <circle cx="794.2" cy="723.2" r="9.2"/>
+      <circle cx="773.2" cy="717.9" r="10.4"/>
+      <circle cx="752.2" cy="723.7" r="8.6"/>
+      <circle cx="732.9" cy="709.0" r="9.8"/>
+      <circle cx="714.2" cy="705.9" r="8.0"/>
+      <circle cx="700.3" cy="683.7" r="9.2"/>
+      <circle cx="683.7" cy="676.7" r="10.4"/>
+      <circle cx="671.0" cy="654.1" r="8.6"/>
+      <circle cx="653.6" cy="646.9" r="9.8"/>
+      <circle cx="641.7" cy="624.7" r="8.0"/>
+      <circle cx="623.5" cy="617.1" r="9.2"/>
+      <circle cx="612.5" cy="595.2" r="10.4"/>
+      <circle cx="593.4" cy="587.2" r="8.6"/>
+      <circle cx="583.2" cy="565.9" r="9.8"/>
+      <circle cx="563.3" cy="557.2" r="8.0"/>
+      <circle cx="553.9" cy="536.5" r="9.2"/>
+      <circle cx="533.2" cy="527.1" r="10.4"/>
+      <circle cx="524.6" cy="507.3" r="8.6"/>
+      <circle cx="503.2" cy="497.0" r="9.8"/>
+      <circle cx="495.2" cy="478.0" r="8.0"/>
+      <circle cx="473.3" cy="466.9" r="9.2"/>
+      <circle cx="465.8" cy="448.7" r="10.4"/>
+      <circle cx="443.5" cy="436.8" r="8.6"/>
+      <circle cx="436.3" cy="419.5" r="9.8"/>
+      <circle cx="413.8" cy="406.7" r="8.0"/>
+      <circle cx="406.8" cy="390.2" r="9.2"/>
+      <circle cx="384.8" cy="376.0" r="10.4"/>
+      <circle cx="382.3" cy="356.9" r="8.6"/>
+      <circle cx="368.2" cy="337.5" r="9.8"/>
+      <circle cx="374.7" cy="316.5" r="8.0"/>
+      <circle cx="370.0" cy="295.5" r="9.2"/>
+      <circle cx="385.9" cy="276.8" r="10.4"/>
+      <circle cx="390.0" cy="258.6" r="8.6"/>
+      <circle cx="412.5" cy="245.1" r="9.8"/>
+      <circle cx="419.6" cy="228.5" r="8.0"/>
+      <circle cx="442.0" cy="215.9" r="9.2"/>
+      <circle cx="449.3" cy="198.4" r="10.4"/>
+      <circle cx="471.5" cy="186.6" r="8.6"/>
+      <circle cx="479.1" cy="168.3" r="9.8"/>
+      <circle cx="500.9" cy="157.3" r="8.0"/>
+      <circle cx="509.0" cy="138.1" r="9.2"/>
+      <circle cx="530.3" cy="128.1" r="10.4"/>
+      <circle cx="539.1" cy="108.0" r="8.6"/>
+      <circle cx="559.6" cy="98.8" r="9.8"/>
+      <circle cx="569.1" cy="78.0" r="8.0"/>
+      <circle cx="588.9" cy="69.4" r="9.2"/>
+      <circle cx="599.2" cy="48.0" r="10.4"/>
+      <circle cx="618.2" cy="40.1" r="8.6"/>
+      <circle cx="629.4" cy="18.1" r="9.8"/>
+      <circle cx="647.4" cy="10.6" r="8.0"/>
+      <circle cx="659.5" cy="-11.7" r="9.2"/>
+      <circle cx="676.7" cy="-18.9" r="10.4"/>
+      <circle cx="689.6" cy="-41.4" r="8.6"/>
+      <circle cx="706.0" cy="-48.4" r="9.8"/>
+      <circle cx="720.9" cy="-69.7" r="8.0"/>
+      <circle cx="740.4" cy="-71.2" r="9.2"/>
+      <circle cx="760.3" cy="-84.1" r="10.4"/>
+      <circle cx="781.2" cy="-76.4" r="8.6"/>
+      <circle cx="802.0" cy="-79.9" r="9.8"/>
+      <circle cx="820.2" cy="-63.0" r="8.0"/>
+  </g>
+  <rect id="Platform" x="488.03" y="36.53" width="567.95" height="567.95" rx="65.75" transform="rotate(45 772.0 320.5)" fill="#D9D9D9"/>
+  <clipPath id="platform-clip"><rect x="488.03" y="36.53" width="567.95" height="567.95" rx="65.75" transform="rotate(45 772.0 320.5)"/></clipPath>
+  <path id="River" clip-path="url(#platform-clip)" fill="none" stroke="#6EC1E4" stroke-width="30" stroke-linecap="round" d="M344.0 320.5 C 431.8 311.7, 485.8 329.3, 566.8 321.2 S 701.8 311.7, 772.7 320.5 S 904.3 329.3, 978.5 319.8 S 1120.3 311.7, 1201.3 320.5"/>
+  <g id="Lanes" fill="none" stroke="#B0B0B0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <polyline id="Lane left" points="772.0,662.7 682.9,553.4 593.8,454.8 493.9,365.7 527.6,265.8 597.9,175.4 662.6,98.4 772.0,-21.7"/>
+    <line id="Lane middle" x1="772.0" y1="662.7" x2="772.0" y2="-21.7"/>
+    <polyline id="Lane right" points="772.0,662.7 881.4,542.6 946.1,465.6 1016.4,375.2 1050.1,275.3 950.2,186.2 861.1,87.6 772.0,-21.7"/>
+  </g>
+  <g id="Bushes" fill="#5FAE57" stroke="#3C7D3A" stroke-width="1">
+    <ellipse cx="728.8" cy="414.3" rx="12" ry="8"/>
+    <ellipse cx="726.1" cy="549.3" rx="12" ry="8"/>
+    <ellipse cx="820.6" cy="421.1" rx="12" ry="8"/>
+    <ellipse cx="809.8" cy="562.8" rx="12" ry="8"/>
+    <ellipse cx="815.2" cy="226.7" rx="12" ry="8"/>
+    <ellipse cx="817.9" cy="91.7" rx="12" ry="8"/>
+    <ellipse cx="723.4" cy="219.9" rx="12" ry="8"/>
+    <ellipse cx="734.2" cy="78.2" rx="12" ry="8"/>
+  </g>
+  <g id="Walls (buff enclosures, gap = entrance)" fill="none" stroke="#6B6B6B" stroke-width="5" stroke-linecap="round">
+    <path d="M566.3 378.5 A20 20 0 1 1 566.3 404.2"/>
+    <path d="M694.2 377.2 A20 20 0 1 1 694.2 351.5"/>
+    <path d="M943.9 381.3 A20 20 0 1 1 943.9 355.6"/>
+    <path d="M899.5 460.0 A20 20 0 1 1 908.2 435.8"/>
+    <path d="M670.3 471.7 A20 20 0 1 1 670.3 497.4"/>
+    <path d="M824.4 504.5 A20 20 0 1 1 848.1 514.4"/>
+    <path d="M977.7 262.5 A20 20 0 1 1 977.7 236.8"/>
+    <path d="M849.8 263.8 A20 20 0 1 1 849.8 289.5"/>
+    <path d="M600.1 259.7 A20 20 0 1 1 600.1 285.4"/>
+    <path d="M644.5 181.0 A20 20 0 1 1 635.8 205.2"/>
+    <path d="M873.7 169.3 A20 20 0 1 1 873.7 143.6"/>
+    <path d="M719.6 136.5 A20 20 0 1 1 695.9 126.6"/>
+  </g>
+  <circle id="Nexus Blue (top)" cx="772.0" cy="-21.7" r="10.2" fill="#2F6BFF"/>
+  <circle id="Nexus Red (bottom)" cx="772.0" cy="662.7" r="10.2" fill="#F04343"/>
+  <g id="Towers Red (bottom)" fill="#FFA3A3" stroke="#F04343" stroke-width="1.5">
+    <rect x="486.5" y="358.3" width="14.8" height="14.8"/>
+    <rect x="586.4" y="447.4" width="14.8" height="14.8"/>
+    <rect x="675.5" y="546.0" width="14.8" height="14.8"/>
+    <rect x="764.6" y="338.1" width="14.8" height="14.8"/>
+    <rect x="764.6" y="415.0" width="14.8" height="14.8"/>
+    <rect x="764.6" y="493.3" width="14.8" height="14.8"/>
+    <rect x="1009.0" y="367.8" width="14.8" height="14.8"/>
+    <rect x="938.8" y="458.2" width="14.8" height="14.8"/>
+    <rect x="874.0" y="535.2" width="14.8" height="14.8"/>
+  </g>
+  <g id="Towers Blue (top, mirrored)" fill="#9DBBFF" stroke="#2F6BFF" stroke-width="1.5">
+    <rect x="1042.7" y="267.9" width="14.8" height="14.8"/>
+    <rect x="942.8" y="178.8" width="14.8" height="14.8"/>
+    <rect x="853.7" y="80.2" width="14.8" height="14.8"/>
+    <rect x="764.6" y="288.1" width="14.8" height="14.8"/>
+    <rect x="764.6" y="211.2" width="14.8" height="14.8"/>
+    <rect x="764.6" y="132.9" width="14.8" height="14.8"/>
+    <rect x="520.2" y="258.4" width="14.8" height="14.8"/>
+    <rect x="590.5" y="168.0" width="14.8" height="14.8"/>
+    <rect x="655.2" y="91.0" width="14.8" height="14.8"/>
+  </g>
+  <polygon id="Turtle" fill="#D417C7" points="974.1,308.0 977.3,317.3 987.1,317.5 979.3,323.4 982.2,332.8 974.1,327.2 966.0,332.8 968.9,323.4 961.1,317.5 970.9,317.3"/>
+  <polygon id="Lord" fill="#E4F80B" points="583.4,309.4 595.2,329.8 571.6,329.8"/>
+  <g id="Labels (buffs)" font-size="9" text-anchor="middle" fill="#000">
+    <text x="581.6" y="394.4">EXP</text>
+    <text x="678.9" y="367.4">MANA</text>
+    <text x="928.6" y="371.4">MONEY</text>
+    <text x="889.5" y="445.7">MONEY</text>
+    <text x="685.6" y="487.5">EXP</text>
+    <text x="842.2" y="498.3">POWER</text>
+    <text x="962.4" y="252.6">EXP</text>
+    <text x="865.1" y="279.6">MANA</text>
+    <text x="615.4" y="275.6">MONEY</text>
+    <text x="654.5" y="201.3">MONEY</text>
+    <text x="858.4" y="159.5">EXP</text>
+    <text x="701.8" y="148.7">POWER</text>
+  </g>
+  <g id="Legend" font-size="9" fill="#000">
+    <text x="380.63470981722537" y="765.8652901827746" font-weight="700" font-size="10">Legend</text>
+    <circle cx="386.63470981722537" cy="779.8652901827746" r="5" fill="#2F6BFF"/>
+    <rect x="395.63470981722537" y="774.8652901827746" width="10" height="10" fill="#9DBBFF" stroke="#2F6BFF" stroke-width="1"/>
+    <text x="410.63470981722537" y="782.8652901827746">Blue team: Nexus, Tower</text>
+    <circle cx="386.63470981722537" cy="796.8652901827746" r="5" fill="#F04343"/>
+    <rect x="395.63470981722537" y="791.8652901827746" width="10" height="10" fill="#FFA3A3" stroke="#F04343" stroke-width="1"/>
+    <text x="410.63470981722537" y="799.8652901827746">Red team: Nexus, Tower</text>
+    <polygon fill="#D417C7" points="386.6,807.9 388.0,811.9 392.3,812.0 388.9,814.6 390.2,818.7 386.6,816.3 383.1,818.7 384.4,814.6 380.9,812.0 385.2,811.9"/>
+    <text x="398.63470981722537" y="816.8652901827746">Turtle</text>
+    <polygon fill="#E4F80B" points="386.6,825.3 391.8,838.2 381.4,838.2"/>
+    <text x="398.63470981722537" y="833.8652901827746">Lord</text>
+    <text x="381.63470981722537" y="850.8652901827746">EXP, MONEY, MANA, POWER = Buff</text>
+    <line x1="380.63470981722537" y1="864.8652901827746" x2="392.63470981722537" y2="864.8652901827746" stroke="#B0B0B0" stroke-width="6" stroke-linecap="round"/>
+    <text x="398.63470981722537" y="867.8652901827746">Lane</text>
+    <ellipse cx="386.63470981722537" cy="881.8652901827746" rx="6" ry="4" fill="#5FAE57" stroke="#3C7D3A" stroke-width="1"/>
+    <text x="398.63470981722537" y="884.8652901827746">Bush</text>
+    <line x1="380.63470981722537" y1="898.8652901827746" x2="392.63470981722537" y2="898.8652901827746" stroke="#6B6B6B" stroke-width="4" stroke-linecap="round"/>
+    <text x="398.63470981722537" y="901.8652901827746">Wall (gap = entrance)</text>
+    <circle cx="386.63470981722537" cy="915.8652901827746" r="5" fill="#2E7D32" stroke="#1B5E20" stroke-width="1"/>
+    <text x="398.63470981722537" y="918.8652901827746">Tree</text>
+    <line x1="380.63470981722537" y1="932.8652901827746" x2="392.63470981722537" y2="932.8652901827746" stroke="#6EC1E4" stroke-width="6" stroke-linecap="round"/>
+    <text x="398.63470981722537" y="935.8652901827746">River (walkable)</text>
+  </g>
+</svg>
