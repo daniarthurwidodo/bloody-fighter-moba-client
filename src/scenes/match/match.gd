@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 	_run_ticks(delta)
 	_sync_views()
 	_hud.show_sim(_sim)
+	_hud.show_respawn(_hero)
 
 
 func _load_hero_model() -> PackedScene:

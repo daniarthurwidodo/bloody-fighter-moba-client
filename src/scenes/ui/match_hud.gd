@@ -11,6 +11,9 @@ const HINT_BOTTOM_OFFSET: float = -16.0
 const TEXT_TIME: String = "%02d:%02d"
 const TEXT_VICTORY: String = "VICTORY"
 const TEXT_DEFEAT: String = "DEFEAT"
+const TEXT_RESPAWN: String = "RESPAWN IN %d"
+const FONT_SIZE_RESPAWN: int = 64
+const RESPAWN_Y_OFFSET: float = -160.0
 const FONT_SIZE_TIME: int = 32
 const FONT_SIZE_RESULT: int = 96
 const SECONDS_PER_MINUTE: int = 60
@@ -20,6 +23,7 @@ var _time_label: Label
 var _result_label: Label
 var _fps_label: Label
 var _hint_label: Label
+var _respawn_label: Label
 
 
 func _ready() -> void:
@@ -34,6 +38,12 @@ func _ready() -> void:
 	_hint_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_hint_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hint_label.offset_bottom = HINT_BOTTOM_OFFSET
+	_respawn_label = _make_label(FONT_SIZE_RESPAWN)
+	_respawn_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_respawn_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_respawn_label.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_respawn_label.offset_top += RESPAWN_Y_OFFSET
+	_respawn_label.offset_bottom += RESPAWN_Y_OFFSET
 	_result_label = _make_label(FONT_SIZE_RESULT)
 	_result_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_result_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -48,6 +58,19 @@ func show_sim(sim: Sim) -> void:
 	@warning_ignore_restore("integer_division")
 	_result_label.text = _result_text(sim)
 	_fps_label.text = TEXT_FPS % Engine.get_frames_per_second()
+
+
+## Shows the seconds left until a dead unit comes back. Empty while the unit lives.
+func show_respawn(unit: Unit) -> void:
+	if not unit.is_dead():
+		_respawn_label.text = ""
+		return
+	var seconds_left: int = ceili(float(unit.respawn_ticks_left) / GameData.TICKS_PER_SECOND)
+	_respawn_label.text = TEXT_RESPAWN % seconds_left
+
+
+func respawn_text() -> String:
+	return _respawn_label.text
 
 
 func result_text() -> String:

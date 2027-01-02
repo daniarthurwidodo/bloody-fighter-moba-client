@@ -63,3 +63,9 @@
 - Given the ring is shown, When the player releases Space, Then it hides. Without the key the ring is never shown. Key repeat does not flicker it.
 - Given two heroes with different attack ranges, When both show the ring, Then the longer range gives the bigger ring.
 - Given the hero moves, When the ring is shown, Then it follows the hero.
+
+### Acceptance criteria: respawn timer (T30)
+- Given the human hero is alive, When the HUD updates, Then no respawn text shows.
+- Given the human hero dies, When the HUD updates, Then "RESPAWN IN n" shows, where n is the seconds left, rounded up.
+- Given the hero is dead, When the sim ticks, Then n counts down once per second.
+- Given the hero respawns, When the HUD updates, Then the text is gone.
