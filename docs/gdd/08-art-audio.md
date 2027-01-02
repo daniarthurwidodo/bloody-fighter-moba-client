@@ -19,6 +19,9 @@
 - Given the human hero attacks while standing, When the attack lands, Then the `Punch_Cross` clip plays once, the model faces the target, and the clip is sped up to fit the attack cooldown.
 - Given the human hero is jogging, When an attack lands, Then it keeps jogging (no punch).
 - Given the human hero stops, When the current jog step ends, Then it blends to `Idle`. The step finishes at twice the jog speed.
+- Given the human hero dies, When the view updates, Then the `Death01` clip plays once and holds its last pose. Moving and attacking do not change it.
+- Given the death clip ended, When the linger time (1 s) passes, Then the corpse hides.
+- Given the hero respawns, When the view updates, Then it shows at the spawn point with no slide, and plays `Idle`.
 - Given a unit, When its HP changes, Then its health bar shows the new ratio.
 - Given the match scene on a mid phone, When it runs 60 seconds, Then the on-screen FPS stays at 60 or more.
 - Given a full match sim, When it ticks, Then the average tick cost fits the 60 FPS frame budget (test).

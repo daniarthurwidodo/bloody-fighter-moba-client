@@ -14,6 +14,8 @@ const RING_TUBE_EDGES: int = 6
 const RING_SEGMENTS: int = 64
 const MOVING_DISTANCE: float = 0.1
 const FACE_INSTANTLY_SECONDS: float = 10.0
+const CORPSE_LINGER_SECONDS: float = 1.0
+const MIN_DEAD_STEP: float = 0.0001
 const STOP_DELAY_SECONDS: float = 0.1
 
 var _unit: Unit
@@ -24,6 +26,7 @@ var _model: HeroModel
 var _still_seconds: float = STOP_DELAY_SECONDS
 var _last_cooldown: int = 0
 var _range_ring: MeshInstance3D
+var _dead_seconds: float = 0.0
 
 
 func bind(unit: Unit, model_scene: PackedScene = null) -> void:
@@ -64,12 +67,16 @@ func refresh_health_bar() -> void:
 
 
 func refresh_visibility() -> void:
-	visible = not _unit.is_dead()
+	visible = not _unit.is_dead() or _is_corpse_shown()
 
 
 func refresh_animation(delta: float = 0.0) -> void:
 	if _model == null:
 		return
+	if _unit.is_dead():
+		_refresh_dead(delta)
+		return
+	_revive_if_dead()
 	_refresh_attack()
 	var offset: Vector3 = _target_position() - position
 	var is_moving: bool = offset.length() > MOVING_DISTANCE
@@ -78,6 +85,25 @@ func refresh_animation(delta: float = 0.0) -> void:
 	_model.set_moving(_still_seconds < STOP_DELAY_SECONDS)
 	if is_moving:
 		_model.face(offset, delta)
+
+
+func _refresh_dead(delta: float) -> void:
+	if _dead_seconds == 0.0:
+		_model.play_death()
+	_dead_seconds += maxf(delta, MIN_DEAD_STEP)
+
+
+func _revive_if_dead() -> void:
+	if _dead_seconds == 0.0:
+		return
+	_dead_seconds = 0.0
+	position = _target_position()
+	_last_cooldown = _unit.cooldown_ticks_left
+	_model.revive()
+
+
+func _is_corpse_shown() -> bool:
+	return _model != null and _dead_seconds < _model.death_seconds() + CORPSE_LINGER_SECONDS
 
 
 func _refresh_attack() -> void:
@@ -99,8 +125,8 @@ func _face_last_target() -> void:
 func _process(delta: float) -> void:
 	position = position.lerp(_target_position(), 1.0 - exp(-SMOOTHING * delta))
 	refresh_health_bar()
-	refresh_visibility()
 	refresh_animation(delta)
+	refresh_visibility()
 
 
 func _target_position() -> Vector3:

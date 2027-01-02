@@ -153,6 +153,53 @@ func test_model_does_not_punch_while_the_cooldown_only_counts_down() -> void:
 	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.IDLE_CLIP)
 
 
+func test_dying_hero_plays_death_and_stays_visible_while_it_falls() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind_with_model(unit)
+	unit.take_damage(unit.hp)
+	view.refresh_animation()
+	view.refresh_visibility()
+	assert_true(view.visible)
+	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.DEATH_CLIP)
+
+
+func test_corpse_hides_after_the_death_clip_and_the_linger() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind_with_model(unit)
+	unit.take_damage(unit.hp)
+	view.refresh_animation()
+	var model: HeroModel = view.get_node("Model") as HeroModel
+	view.refresh_animation(model.death_seconds() + UnitView.CORPSE_LINGER_SECONDS)
+	view.refresh_visibility()
+	assert_false(view.visible)
+
+
+func test_respawned_hero_is_visible_and_idle_again() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind_with_model(unit)
+	unit.take_damage(unit.hp)
+	view.refresh_animation()
+	view.refresh_animation(STEP_WAIT_SECONDS * 100.0)
+	unit.respawn()
+	view.refresh_animation()
+	view.refresh_visibility()
+	assert_true(view.visible)
+	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.IDLE_CLIP)
+
+
+func test_respawned_view_appears_at_the_spawn_point_without_sliding() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind_with_model(unit)
+	unit.position = FAR_POSITION
+	view.position = Vector3(FAR_POSITION.x, 0.0, FAR_POSITION.y)
+	unit.take_damage(unit.hp)
+	view.refresh_animation()
+	unit.respawn()
+	view.refresh_animation()
+	assert_almost_eq(view.position.x, unit.position.x, EPSILON)
+	assert_almost_eq(view.position.z, unit.position.y, EPSILON)
+
+
 func test_model_is_idle_before_the_unit_ever_moves() -> void:
 	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
 	var view: UnitView = UnitView.new()
@@ -177,6 +224,13 @@ func test_model_keeps_jogging_through_a_brief_stop_when_direction_reverses() -> 
 
 func _view_for(team: Team.Id, kind: UnitStats.Kind) -> UnitView:
 	return _bind(Factory.make(team, kind, Vector2.ZERO))
+
+
+func _bind_with_model(unit: Unit) -> UnitView:
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	return view
 
 
 func _bind(unit: Unit) -> UnitView:

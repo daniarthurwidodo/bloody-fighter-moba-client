@@ -153,6 +153,41 @@ func test_stopping_finishes_the_step_faster_than_jogging() -> void:
 	assert_almost_eq(model.animation_player().speed_scale, jog_scale * HeroModel.STOP_SPEED_MULTIPLIER, EPSILON)
 
 
+func test_death_plays_the_death_clip_once() -> void:
+	var model: HeroModel = _make_model()
+	model.play_death()
+	assert_eq(model.current_clip(), HeroModel.DEATH_CLIP)
+	assert_eq(model.animation_player().get_animation(HeroModel.DEATH_CLIP).loop_mode, Animation.LOOP_NONE)
+
+
+func test_dead_model_holds_the_death_pose() -> void:
+	var model: HeroModel = _make_model()
+	model.play_death()
+	await wait_seconds(model.death_seconds() + STEP_WAIT_SECONDS)
+	assert_eq(model.animation_player().assigned_animation, HeroModel.DEATH_CLIP)
+
+
+func test_dead_model_ignores_move_and_attack() -> void:
+	var model: HeroModel = _make_model()
+	model.play_death()
+	model.set_moving(true)
+	model.play_attack(ATTACK_SECONDS)
+	assert_eq(model.current_clip(), HeroModel.DEATH_CLIP)
+
+
+func test_revived_model_is_idle_and_can_move_again() -> void:
+	var model: HeroModel = _make_model()
+	model.play_death()
+	model.revive()
+	assert_eq(model.current_clip(), HeroModel.IDLE_CLIP)
+	model.set_moving(true)
+	assert_eq(model.current_clip(), HeroModel.JOG_CLIP)
+
+
+func test_death_clip_has_a_length() -> void:
+	assert_gt(_make_model().death_seconds(), 0.0)
+
+
 func _make_model() -> HeroModel:
 	var model: HeroModel = HeroModel.new()
 	add_child_autofree(model)

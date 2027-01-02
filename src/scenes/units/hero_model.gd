@@ -5,6 +5,7 @@ extends Node3D
 const IDLE_CLIP: StringName = &"Idle"
 const JOG_CLIP: StringName = &"Jog_Fwd"
 const ATTACK_CLIP: StringName = &"Punch_Cross"
+const DEATH_CLIP: StringName = &"Death01"
 const MODEL_FORWARD: Vector3 = Vector3(0.0, 0.0, 1.0)
 const MODEL_SCALE: float = 1.3
 const TURN_SPEED: float = 10.0
@@ -21,6 +22,7 @@ var _player: AnimationPlayer
 var _jog_speed_scale: float = 1.0
 var _is_stopping: bool = false
 var _is_attacking: bool = false
+var _is_dead: bool = false
 var _stopping_step: int = 0
 
 
@@ -45,7 +47,7 @@ func set_move_speed(speed: float) -> void:
 
 
 func set_moving(is_moving: bool) -> void:
-	if _player == null:
+	if _player == null or _is_dead:
 		return
 	if _is_attacking and not is_moving:
 		return
@@ -59,7 +61,7 @@ func set_moving(is_moving: bool) -> void:
 
 ## Plays one punch. `max_seconds` is the time to the next attack, so the punch never outlasts it.
 func play_attack(max_seconds: float) -> void:
-	if _player == null or not _player.has_animation(ATTACK_CLIP):
+	if _player == null or _is_dead or not _player.has_animation(ATTACK_CLIP):
 		return
 	var is_jogging: bool = _player.current_animation == JOG_CLIP and not _is_stopping
 	if is_jogging:
@@ -75,6 +77,30 @@ func _process(_delta: float) -> void:
 	if _is_stopping and _current_step() != _stopping_step:
 		_is_stopping = false
 		_play(IDLE_CLIP)
+
+
+## Plays the fall once and holds the last pose until `revive`.
+func play_death() -> void:
+	if _player == null or _is_dead or not _player.has_animation(DEATH_CLIP):
+		return
+	_is_dead = true
+	_is_stopping = false
+	_is_attacking = false
+	_player.speed_scale = 1.0
+	_player.play(DEATH_CLIP)
+
+
+func revive() -> void:
+	if _player == null or not _is_dead:
+		return
+	_is_dead = false
+	_play(IDLE_CLIP)
+
+
+func death_seconds() -> float:
+	if _player == null or not _player.has_animation(DEATH_CLIP):
+		return 0.0
+	return _player.get_animation(DEATH_CLIP).length
 
 
 func face(direction: Vector3, delta: float) -> void:

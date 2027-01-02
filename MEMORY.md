@@ -46,3 +46,4 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - 2026-01-02: Hero attack anim is `Punch_Cross`, played when `Unit.cooldown_ticks_left` rises (view only). A running hero keeps jogging and does not punch. Stop delay = view lag + 0.1 s hold + rest of the jog step at 2x speed.
 - 2026-01-02: Hold Space to show the hero range ring, release to hide (`UnitView.set_range_visible`, radius = `stats.attack_range`). Heroes already auto-attack any enemy in range (`CombatSystem` + `TargetSelector`), moving or not.
 - 2026-01-02: Death shows "RESPAWN IN n" (`MatchHud.show_respawn`, reads `respawn_ticks_left`, hero respawn is 200 ticks = 10 s). No death animation yet: the hero view just hides.
+- 2026-01-02: Hero death plays `Death01` (2.4 s), corpse shows 1 s more (`UnitView.CORPSE_LINGER_SECONDS`). Views without a model still hide at once. On respawn the view snaps to spawn (core moves the unit instantly).
