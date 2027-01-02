@@ -41,6 +41,13 @@ func test_new_unit_keeps_all_stats() -> void:
 	assert_eq(unit.stats.move_speed, MOVE_SPEED)
 
 
+func test_attack_remembers_its_target() -> void:
+	var attacker: Unit = _make_unit(Team.Id.BLUE)
+	var target: Unit = _make_unit(Team.Id.RED)
+	attacker.attack(target)
+	assert_eq(attacker.last_target, target)
+
+
 func test_attack_lowers_target_hp_by_attack_damage() -> void:
 	var attacker: Unit = _make_unit(Team.Id.BLUE)
 	var target: Unit = _make_unit(Team.Id.RED)

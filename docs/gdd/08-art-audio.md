@@ -13,6 +13,12 @@
 
 ## Acceptance criteria
 - Given a match, When it renders, Then BLUE and RED units are told apart without color alone.
+- Given the human hero, When it renders, Then it shows the `Male_Anim.glb` model and not the placeholder body. Other units keep placeholders.
+- Given the human hero is moving, When the view updates, Then the `Jog_Fwd` clip plays and the model faces the move direction.
+- Given the human hero stops, When the view updates, Then the `Idle` clip plays.
+- Given the human hero attacks while standing, When the attack lands, Then the `Punch_Cross` clip plays once, the model faces the target, and the clip is sped up to fit the attack cooldown.
+- Given the human hero is jogging, When an attack lands, Then it keeps jogging (no punch).
+- Given the human hero stops, When the current jog step ends, Then it blends to `Idle`. The step finishes at twice the jog speed.
 - Given a unit, When its HP changes, Then its health bar shows the new ratio.
 - Given the match scene on a mid phone, When it runs 60 seconds, Then the on-screen FPS stays at 60 or more.
 - Given a full match sim, When it ticks, Then the average tick cost fits the 60 FPS frame budget (test).

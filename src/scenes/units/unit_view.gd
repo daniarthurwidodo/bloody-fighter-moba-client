@@ -8,19 +8,29 @@ const BAR_HEIGHT: float = 0.18
 const BAR_LIFT: float = 0.6
 const BAR_FILL_FORWARD: float = 0.01
 const HALF: float = 0.5
+const MOVING_DISTANCE: float = 0.1
+const FACE_INSTANTLY_SECONDS: float = 10.0
+const STOP_DELAY_SECONDS: float = 0.1
 
 var _unit: Unit
 var _body_height: float = 0.0
 var _bar_width: float = MIN_BAR_WIDTH
 var _bar_fill: MeshInstance3D
+var _model: HeroModel
+var _still_seconds: float = STOP_DELAY_SECONDS
+var _last_cooldown: int = 0
 
 
-func bind(unit: Unit) -> void:
+func bind(unit: Unit, model_scene: PackedScene = null) -> void:
 	_unit = unit
+	_last_cooldown = unit.cooldown_ticks_left
 	var size: Vector3 = ViewStyle.body_size(unit.stats.kind)
 	_body_height = size.y
 	_bar_width = maxf(size.x, MIN_BAR_WIDTH)
-	_add_body(size)
+	if model_scene != null:
+		_add_model(model_scene)
+	else:
+		_add_body(size)
 	_add_health_bar()
 	position = _target_position()
 	refresh_health_bar()
@@ -40,10 +50,40 @@ func refresh_visibility() -> void:
 	visible = not _unit.is_dead()
 
 
+func refresh_animation(delta: float = 0.0) -> void:
+	if _model == null:
+		return
+	_refresh_attack()
+	var offset: Vector3 = _target_position() - position
+	var is_moving: bool = offset.length() > MOVING_DISTANCE
+	_still_seconds = 0.0 if is_moving else _still_seconds + delta
+	# Keep jogging through a short stop, for example when the direction reverses.
+	_model.set_moving(_still_seconds < STOP_DELAY_SECONDS)
+	if is_moving:
+		_model.face(offset, delta)
+
+
+func _refresh_attack() -> void:
+	var has_attacked: bool = _unit.cooldown_ticks_left > _last_cooldown
+	_last_cooldown = _unit.cooldown_ticks_left
+	if not has_attacked:
+		return
+	_face_last_target()
+	_model.play_attack(float(_unit.stats.attack_cooldown_ticks) / GameData.TICKS_PER_SECOND)
+
+
+func _face_last_target() -> void:
+	if _unit.last_target == null:
+		return
+	var to_target: Vector2 = _unit.last_target.position - _unit.position
+	_model.face(Vector3(to_target.x, 0.0, to_target.y), FACE_INSTANTLY_SECONDS)
+
+
 func _process(delta: float) -> void:
 	position = position.lerp(_target_position(), 1.0 - exp(-SMOOTHING * delta))
 	refresh_health_bar()
 	refresh_visibility()
+	refresh_animation(delta)
 
 
 func _target_position() -> Vector3:
@@ -57,6 +97,14 @@ func _add_body(size: Vector3) -> void:
 	body.material_override = _flat_material(ViewStyle.team_color(_unit.team), false)
 	body.position.y = size.y * HALF
 	add_child(body)
+
+
+func _add_model(scene: PackedScene) -> void:
+	_model = HeroModel.new()
+	_model.name = "Model"
+	add_child(_model)
+	_model.bind(scene)
+	_model.set_move_speed(_unit.stats.move_speed)
 
 
 func _add_health_bar() -> void:

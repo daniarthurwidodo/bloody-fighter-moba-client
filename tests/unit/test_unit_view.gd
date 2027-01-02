@@ -5,6 +5,9 @@ const Factory = preload("res://tests/helpers/unit_factory.gd")
 const EPSILON: float = 0.0001
 const DAMAGE: int = 25
 const POSITION: Vector2 = Vector2(7.0, -3.0)
+const FAR_POSITION: Vector2 = Vector2(20.0, 20.0)
+const HALF_OF: float = 0.5
+const STEP_WAIT_SECONDS: float = 1.0
 
 
 func test_blue_and_red_units_use_different_shapes() -> void:
@@ -46,6 +49,77 @@ func test_structures_are_bigger_than_minions() -> void:
 	var minion: UnitView = _view_for(Team.Id.BLUE, UnitStats.Kind.MINION)
 	var base: UnitView = _view_for(Team.Id.BLUE, UnitStats.Kind.BASE)
 	assert_gt(base.body_height(), minion.body_height())
+
+
+func test_hero_with_model_scene_shows_the_model_and_no_placeholder_body() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	assert_not_null(view.get_node_or_null("Model"))
+	assert_null(view.get_node_or_null("Body"))
+
+
+func test_model_jogs_while_unit_is_away_from_its_target_and_idles_when_it_arrives() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	var model: HeroModel = view.get_node("Model") as HeroModel
+	unit.position = FAR_POSITION
+	view.refresh_animation()
+	assert_eq(model.current_clip(), HeroModel.JOG_CLIP)
+	view.position = Vector3(FAR_POSITION.x, 0.0, FAR_POSITION.y)
+	view.refresh_animation(UnitView.STOP_DELAY_SECONDS)
+	await wait_seconds(STEP_WAIT_SECONDS)
+	assert_eq(model.current_clip(), HeroModel.IDLE_CLIP)
+
+
+func test_model_punches_when_the_unit_attacks() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var enemy: Unit = Factory.make(Team.Id.RED, UnitStats.Kind.MINION, Vector2(1.0, 0.0))
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	view.refresh_animation()
+	unit.attack(enemy)
+	unit.cooldown_ticks_left = unit.stats.attack_cooldown_ticks
+	view.refresh_animation()
+	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.ATTACK_CLIP)
+
+
+func test_model_does_not_punch_while_the_cooldown_only_counts_down() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	unit.cooldown_ticks_left = unit.stats.attack_cooldown_ticks
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	view.refresh_animation()
+	unit.cooldown_ticks_left -= 1
+	view.refresh_animation()
+	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.IDLE_CLIP)
+
+
+func test_model_is_idle_before_the_unit_ever_moves() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	view.refresh_animation()
+	assert_eq((view.get_node("Model") as HeroModel).current_clip(), HeroModel.IDLE_CLIP)
+
+
+func test_model_keeps_jogging_through_a_brief_stop_when_direction_reverses() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = UnitView.new()
+	add_child_autofree(view)
+	view.bind(unit, load(ViewStyle.HERO_MODEL_PATH) as PackedScene)
+	var model: HeroModel = view.get_node("Model") as HeroModel
+	unit.position = FAR_POSITION
+	view.refresh_animation()
+	view.position = Vector3(FAR_POSITION.x, 0.0, FAR_POSITION.y)
+	view.refresh_animation(UnitView.STOP_DELAY_SECONDS * HALF_OF)
+	assert_eq(model.current_clip(), HeroModel.JOG_CLIP)
 
 
 func _view_for(team: Team.Id, kind: UnitStats.Kind) -> UnitView:

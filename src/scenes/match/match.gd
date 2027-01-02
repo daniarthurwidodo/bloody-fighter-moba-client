@@ -9,12 +9,14 @@ var _tick_budget: float = 0.0
 var _hud: MatchHud
 var _hero: Unit
 var _rig: CameraRig
+var _hero_model_scene: PackedScene
 
 
 func _ready() -> void:
 	_sim = Sim.new(MATCH_SEED)
 	MapBuilder.populate(_sim)
 	_hero = MapBuilder.add_hero(_sim, GameData.HUMAN_TEAM)
+	_hero_model_scene = _load_hero_model()
 	_build_world()
 	Log.info("match", "started with %d units" % _sim.units.size())
 
@@ -23,6 +25,13 @@ func _process(delta: float) -> void:
 	_run_ticks(delta)
 	_sync_views()
 	_hud.show_sim(_sim)
+
+
+func _load_hero_model() -> PackedScene:
+	var scene: PackedScene = load(ViewStyle.HERO_MODEL_PATH) as PackedScene
+	if scene == null:
+		Log.error("match", "hero model failed to load: %s, using placeholder body" % ViewStyle.HERO_MODEL_PATH)
+	return scene
 
 
 func _run_ticks(delta: float) -> void:
@@ -46,7 +55,7 @@ func _sync_views() -> void:
 func _add_view(unit: Unit) -> void:
 	var view: UnitView = UnitView.new()
 	add_child(view)
-	view.bind(unit)
+	view.bind(unit, _hero_model_scene if unit == _hero else null)
 	_views[unit] = view
 	if unit == _hero:
 		_rig.target = view
