@@ -23,8 +23,11 @@ var move_direction: Vector2 = Vector2.ZERO
 var is_bot: bool = false
 ## Heroes: the unit the player ordered us to attack. The hero hits only this one while it is a legal target.
 var focus_target: Unit
-## The unit this one hit last. Views read it to face the target. Not used by any rule.
-var last_target: Unit
+## The unit this one hit last. Read-only from outside: `attack` sets it. Views read it to face the target.
+var last_target: Unit:
+	get:
+		return _last_target
+var _last_target: Unit
 
 
 func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -> void:
@@ -36,7 +39,7 @@ func _init(unit_team: Team.Id, start_position: Vector2, unit_stats: UnitStats) -
 
 
 func attack(target: Unit) -> void:
-	last_target = target
+	_last_target = target
 	target.take_damage(DamageRules.damage_dealt(stats, target.stats))
 
 

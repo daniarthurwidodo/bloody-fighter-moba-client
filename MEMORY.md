@@ -47,3 +47,4 @@ Short facts and decisions. One line each. Newest at the bottom of each section.
 - 2026-01-02: Hold Space to show the hero range ring, release to hide (`UnitView.set_range_visible`, radius = `stats.attack_range`). Heroes already auto-attack any enemy in range (`CombatSystem` + `TargetSelector`), moving or not.
 - 2026-01-02: Death shows "RESPAWN IN n" (`MatchHud.show_respawn`, reads `respawn_ticks_left`, hero respawn is 200 ticks = 10 s). No death animation yet: the hero view just hides.
 - 2026-01-02: Hero death plays `Death01` (2.4 s), corpse shows 1 s more (`UnitView.CORPSE_LINGER_SECONDS`). Views without a model still hide at once. On respawn the view snaps to spawn (core moves the unit instantly).
+- 2026-01-02: Tower view: `TowerWarning` (ring near = range + 6, red when `last_target` is the hero) and `Projectile` (picture only, speed 40). `UnitView` sends `attack_fired(target)` on a cooldown rise. `Unit.last_target` is read-only outside.

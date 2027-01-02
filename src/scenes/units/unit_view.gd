@@ -2,6 +2,9 @@ class_name UnitView
 extends Node3D
 ## Draws one core unit: body, health bar, smooth movement. Holds no game state.
 
+## Sent once per shot, with the unit that was hit.
+signal attack_fired(target: Unit)
+
 const SMOOTHING: float = 15.0
 const MIN_BAR_WIDTH: float = 1.6
 const BAR_HEIGHT: float = 0.18
@@ -26,6 +29,7 @@ var _model: HeroModel
 var _still_seconds: float = STOP_DELAY_SECONDS
 var _last_cooldown: int = 0
 var _range_ring: MeshInstance3D
+var _range_color: Color = ViewStyle.RANGE_RING_COLOR
 var _dead_seconds: float = 0.0
 
 
@@ -56,6 +60,12 @@ func set_range_visible(is_shown: bool) -> void:
 	_range_ring.visible = is_shown
 
 
+func set_range_color(color: Color) -> void:
+	_range_color = color
+	if _range_ring != null:
+		(_range_ring.material_override as StandardMaterial3D).albedo_color = color
+
+
 func is_range_visible() -> bool:
 	return _range_ring != null and _range_ring.visible
 
@@ -77,7 +87,7 @@ func refresh_animation(delta: float = 0.0) -> void:
 		_refresh_dead(delta)
 		return
 	_revive_if_dead()
-	_refresh_attack()
+	refresh_attack()
 	var offset: Vector3 = _target_position() - position
 	var is_moving: bool = offset.length() > MOVING_DISTANCE
 	_still_seconds = 0.0 if is_moving else _still_seconds + delta
@@ -106,10 +116,13 @@ func _is_corpse_shown() -> bool:
 	return _model != null and _dead_seconds < _model.death_seconds() + CORPSE_LINGER_SECONDS
 
 
-func _refresh_attack() -> void:
+func refresh_attack() -> void:
 	var has_attacked: bool = _unit.cooldown_ticks_left > _last_cooldown
 	_last_cooldown = _unit.cooldown_ticks_left
-	if not has_attacked:
+	if not has_attacked or _unit.last_target == null:
+		return
+	attack_fired.emit(_unit.last_target)
+	if _model == null:
 		return
 	_face_last_target()
 	_model.play_attack(float(_unit.stats.attack_cooldown_ticks) / GameData.TICKS_PER_SECOND)
@@ -125,6 +138,7 @@ func _face_last_target() -> void:
 func _process(delta: float) -> void:
 	position = position.lerp(_target_position(), 1.0 - exp(-SMOOTHING * delta))
 	refresh_health_bar()
+	refresh_attack()
 	refresh_animation(delta)
 	refresh_visibility()
 
@@ -152,7 +166,7 @@ func _make_range_ring() -> MeshInstance3D:
 	var ring: MeshInstance3D = MeshInstance3D.new()
 	ring.name = "RangeRing"
 	ring.mesh = torus
-	ring.material_override = _flat_material(ViewStyle.RANGE_RING_COLOR, false)
+	ring.material_override = _flat_material(_range_color, false)
 	ring.position.y = RING_LIFT
 	add_child(ring)
 	return ring

@@ -17,3 +17,14 @@
 - Given a team with a tower alive, When an enemy attacks the base, Then the attack is rejected.
 - Given a team with both towers destroyed, When an enemy attacks the base, Then the base loses HP.
 - Given a base at 0 HP, When the win check runs, Then the match ends and the other team wins.
+
+## Tower warning view (T32)
+- The ring shows the tower attack range on the ground. It is yellow, and red while the tower is shooting the hero.
+- A tower shot draws a bullet from the top of the tower to the target. The bullet is a picture only. Damage comes from the sim.
+
+### Acceptance criteria
+- Given an enemy tower and the human hero within the tower range plus 6 units, When the match draws, Then the tower shows its range ring in yellow.
+- Given the hero is farther than that, or dead, or the tower is on the hero's team, Then no ring shows.
+- Given the tower's last target is the hero and the hero is in range, When the match draws, Then the ring is red.
+- Given the tower shot something else, or the hero left the range, Then the ring is yellow.
+- Given a tower shoots, When the shot happens, Then one bullet flies from the tower to the target and is removed on arrival.

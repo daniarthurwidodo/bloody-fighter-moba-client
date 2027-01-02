@@ -128,6 +128,43 @@ func test_hiding_range_before_it_was_ever_shown_does_nothing() -> void:
 	assert_null(view.get_node_or_null("RangeRing"))
 
 
+func test_range_color_applies_to_a_ring_that_already_exists() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	view.set_range_visible(true)
+	view.set_range_color(Color.RED)
+	assert_eq(_ring_color(view), Color.RED)
+
+
+func test_range_color_set_before_the_ring_exists_is_kept() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	view.set_range_color(Color.RED)
+	view.set_range_visible(true)
+	assert_eq(_ring_color(view), Color.RED)
+
+
+func test_attack_fired_is_sent_with_the_target_when_a_tower_shoots() -> void:
+	var tower: Unit = Factory.make_tower(Team.Id.RED, Vector2.ZERO, 1)
+	var target: Unit = Factory.make_hero(Team.Id.BLUE, Vector2(1.0, 0.0))
+	var view: UnitView = _bind(tower)
+	watch_signals(view)
+	tower.attack(target)
+	tower.cooldown_ticks_left = tower.stats.attack_cooldown_ticks
+	view.refresh_attack()
+	assert_signal_emitted_with_parameters(view, "attack_fired", [target])
+
+
+func test_attack_fired_is_sent_once_per_shot() -> void:
+	var tower: Unit = Factory.make_tower(Team.Id.RED, Vector2.ZERO, 1)
+	var view: UnitView = _bind(tower)
+	watch_signals(view)
+	tower.attack(Factory.make_hero(Team.Id.BLUE, Vector2(1.0, 0.0)))
+	tower.cooldown_ticks_left = tower.stats.attack_cooldown_ticks
+	view.refresh_attack()
+	tower.cooldown_ticks_left -= 1
+	view.refresh_attack()
+	assert_signal_emit_count(view, "attack_fired", 1)
+
+
 func test_model_punches_when_the_unit_attacks() -> void:
 	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
 	var enemy: Unit = Factory.make(Team.Id.RED, UnitStats.Kind.MINION, Vector2(1.0, 0.0))
@@ -238,6 +275,11 @@ func _bind(unit: Unit) -> UnitView:
 	add_child_autofree(view)
 	view.bind(unit)
 	return view
+
+
+func _ring_color(view: UnitView) -> Color:
+	var ring: MeshInstance3D = view.get_node("RangeRing") as MeshInstance3D
+	return (ring.material_override as StandardMaterial3D).albedo_color
 
 
 func _bar_fill(view: UnitView) -> Node3D:

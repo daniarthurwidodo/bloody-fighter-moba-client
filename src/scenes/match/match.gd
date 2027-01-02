@@ -2,6 +2,7 @@ extends Node3D
 ## One local match. Owns the sim, runs its ticks, and keeps one view per unit.
 
 const MATCH_SEED: int = 20261229
+const MUZZLE_HEIGHT_RATIO: float = 0.9
 
 var _sim: Sim
 var _views: Dictionary = {}
@@ -26,6 +27,7 @@ func _process(delta: float) -> void:
 	_sync_views()
 	_hud.show_sim(_sim)
 	_hud.show_respawn(_hero)
+	_update_tower_rings()
 
 
 func _load_hero_model() -> PackedScene:
@@ -58,9 +60,26 @@ func _add_view(unit: Unit) -> void:
 	add_child(view)
 	view.bind(unit, _hero_model_scene if unit == _hero else null)
 	_views[unit] = view
+	if unit.stats.kind == UnitStats.Kind.TOWER:
+		view.attack_fired.connect(_on_tower_fired.bind(view))
 	if unit == _hero:
 		_rig.target = view
 		_rig.snap_to_target()
+
+
+func _on_tower_fired(target: Unit, tower_view: UnitView) -> void:
+	var bullet: Projectile = Projectile.new()
+	add_child(bullet)
+	bullet.launch(tower_view.position + Vector3.UP * tower_view.body_height() * MUZZLE_HEIGHT_RATIO, target)
+
+
+func _update_tower_rings() -> void:
+	for unit in _views.keys():
+		if unit.stats.kind != UnitStats.Kind.TOWER:
+			continue
+		var is_danger: bool = TowerWarning.is_targeting(unit, _hero)
+		_views[unit].set_range_visible(TowerWarning.is_near(_hero, unit))
+		_views[unit].set_range_color(ViewStyle.TOWER_RING_DANGER_COLOR if is_danger else ViewStyle.TOWER_RING_SAFE_COLOR)
 
 
 func _build_world() -> void:

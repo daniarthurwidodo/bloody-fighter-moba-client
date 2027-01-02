@@ -6,6 +6,9 @@ const BLUE_COLOR: Color = Color(0.2, 0.5, 1.0)
 const RED_COLOR: Color = Color(1.0, 0.3, 0.25)
 const HERO_MODEL_PATH: String = "res://src/assets/characters/male/Male_Anim.glb"
 const RANGE_RING_COLOR: Color = Color(1.0, 1.0, 1.0, 0.8)
+const TOWER_RING_SAFE_COLOR: Color = Color(1.0, 0.85, 0.2, 0.8)
+const TOWER_RING_DANGER_COLOR: Color = Color(1.0, 0.1, 0.1, 0.9)
+const PROJECTILE_COLOR: Color = Color(1.0, 0.55, 0.1)
 const BAR_BACK_COLOR: Color = Color(0.1, 0.1, 0.1)
 const BAR_FILL_COLOR: Color = Color(0.3, 0.9, 0.3)
 
