@@ -27,6 +27,7 @@
 ## PC controls (T21, done)
 - `W A S D` or arrows move. Screen up is away from the camera.
 - Left click on an enemy gives an attack order. The hero walks into range and hits only that target. Moving cancels it. A click on empty ground does nothing.
+- Hold `Space` to show a ring on the ground around the hero. The ring hides when the key is released. The ring radius is the hero's attack range, so a long-range hero gets a bigger ring than a melee hero.
 - `1 2 3` are skill keys. They only log a message until skills exist (T17).
 
 ## Reference review: `docs/assets/image.png` (Mobile Legends screenshot)
@@ -56,3 +57,9 @@
 1. Camera: switch to perspective (yaw 45 kept) and zoom in? Default: yes.
 2. Attack button: add one, as in the reference, or keep auto-attack? Default: add it, with tap-to-target.
 3. HUD scope: layout only (score, timer, minimap, buttons) first, and add level, mana, KDA, gold later with their core data? Default: yes.
+
+### Acceptance criteria: attack range ring (T29)
+- Given the match, When the player holds Space, Then a ring with the radius of the hero's attack range shows around the hero.
+- Given the ring is shown, When the player releases Space, Then it hides. Without the key the ring is never shown. Key repeat does not flicker it.
+- Given two heroes with different attack ranges, When both show the ring, Then the longer range gives the bigger ring.
+- Given the hero moves, When the ring is shown, Then it follows the hero.

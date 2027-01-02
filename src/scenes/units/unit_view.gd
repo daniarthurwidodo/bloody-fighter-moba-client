@@ -8,6 +8,10 @@ const BAR_HEIGHT: float = 0.18
 const BAR_LIFT: float = 0.6
 const BAR_FILL_FORWARD: float = 0.01
 const HALF: float = 0.5
+const RING_THICKNESS: float = 0.1
+const RING_LIFT: float = 0.05
+const RING_TUBE_EDGES: int = 6
+const RING_SEGMENTS: int = 64
 const MOVING_DISTANCE: float = 0.1
 const FACE_INSTANTLY_SECONDS: float = 10.0
 const STOP_DELAY_SECONDS: float = 0.1
@@ -19,6 +23,7 @@ var _bar_fill: MeshInstance3D
 var _model: HeroModel
 var _still_seconds: float = STOP_DELAY_SECONDS
 var _last_cooldown: int = 0
+var _range_ring: MeshInstance3D
 
 
 func bind(unit: Unit, model_scene: PackedScene = null) -> void:
@@ -38,6 +43,18 @@ func bind(unit: Unit, model_scene: PackedScene = null) -> void:
 
 func body_height() -> float:
 	return _body_height
+
+
+func set_range_visible(is_shown: bool) -> void:
+	if _range_ring == null and not is_shown:
+		return
+	if _range_ring == null:
+		_range_ring = _make_range_ring()
+	_range_ring.visible = is_shown
+
+
+func is_range_visible() -> bool:
+	return _range_ring != null and _range_ring.visible
 
 
 func refresh_health_bar() -> void:
@@ -97,6 +114,22 @@ func _add_body(size: Vector3) -> void:
 	body.material_override = _flat_material(ViewStyle.team_color(_unit.team), false)
 	body.position.y = size.y * HALF
 	add_child(body)
+
+
+func _make_range_ring() -> MeshInstance3D:
+	var radius: float = _unit.stats.attack_range
+	var torus: TorusMesh = TorusMesh.new()
+	torus.outer_radius = radius
+	torus.inner_radius = maxf(radius - RING_THICKNESS, 0.0)
+	torus.rings = RING_SEGMENTS
+	torus.ring_segments = RING_TUBE_EDGES
+	var ring: MeshInstance3D = MeshInstance3D.new()
+	ring.name = "RangeRing"
+	ring.mesh = torus
+	ring.material_override = _flat_material(ViewStyle.RANGE_RING_COLOR, false)
+	ring.position.y = RING_LIFT
+	add_child(ring)
+	return ring
 
 
 func _add_model(scene: PackedScene) -> void:

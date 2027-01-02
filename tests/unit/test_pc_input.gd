@@ -105,6 +105,37 @@ func test_number_keys_send_skill_slots() -> void:
 	assert_eq(get_signal_parameters(pc, "skill_pressed", 2), [3])
 
 
+func test_space_press_shows_the_range() -> void:
+	var pc: PcInput = _make_pc()
+	watch_signals(pc)
+	pc._unhandled_input(_space_event(true, false))
+	assert_signal_emitted_with_parameters(pc, "range_held_changed", [true])
+
+
+func test_space_release_hides_the_range() -> void:
+	var pc: PcInput = _make_pc()
+	pc._unhandled_input(_space_event(true, false))
+	watch_signals(pc)
+	pc._unhandled_input(_space_event(false, false))
+	assert_signal_emitted_with_parameters(pc, "range_held_changed", [false])
+
+
+func test_space_key_repeat_sends_nothing() -> void:
+	var pc: PcInput = _make_pc()
+	pc._unhandled_input(_space_event(true, false))
+	watch_signals(pc)
+	pc._unhandled_input(_space_event(true, true))
+	assert_signal_not_emitted(pc, "range_held_changed")
+
+
+func _space_event(is_pressed: bool, is_echo: bool) -> InputEventKey:
+	var key: InputEventKey = InputEventKey.new()
+	key.physical_keycode = KEY_SPACE
+	key.pressed = is_pressed
+	key.echo = is_echo
+	return key
+
+
 func _make_pc() -> PcInput:
 	var pc: PcInput = PcInput.new()
 	add_child_autofree(pc)

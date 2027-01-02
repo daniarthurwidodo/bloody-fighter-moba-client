@@ -7,6 +7,8 @@ const DAMAGE: int = 25
 const POSITION: Vector2 = Vector2(7.0, -3.0)
 const FAR_POSITION: Vector2 = Vector2(20.0, 20.0)
 const HALF_OF: float = 0.5
+const MELEE_RANGE: float = 2.5
+const RANGED_RANGE: float = 7.0
 const STEP_WAIT_SECONDS: float = 1.0
 
 
@@ -73,6 +75,57 @@ func test_model_jogs_while_unit_is_away_from_its_target_and_idles_when_it_arrive
 	view.refresh_animation(UnitView.STOP_DELAY_SECONDS)
 	await wait_seconds(STEP_WAIT_SECONDS)
 	assert_eq(model.current_clip(), HeroModel.IDLE_CLIP)
+
+
+func test_range_ring_is_hidden_until_shown() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	assert_false(view.is_range_visible())
+	assert_null(view.get_node_or_null("RangeRing"))
+
+
+func test_showing_range_adds_a_ring_as_big_as_the_attack_range() -> void:
+	var unit: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	var view: UnitView = _bind(unit)
+	view.set_range_visible(true)
+	var ring: MeshInstance3D = view.get_node("RangeRing") as MeshInstance3D
+	assert_true(view.is_range_visible())
+	assert_true(ring.visible)
+	assert_almost_eq((ring.mesh as TorusMesh).outer_radius, unit.stats.attack_range, EPSILON)
+
+
+func test_long_range_unit_gets_a_bigger_ring_than_a_melee_unit() -> void:
+	var melee: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	melee.stats.attack_range = MELEE_RANGE
+	var ranged: Unit = Factory.make_hero(Team.Id.BLUE, Vector2.ZERO)
+	ranged.stats.attack_range = RANGED_RANGE
+	var melee_view: UnitView = _bind(melee)
+	var ranged_view: UnitView = _bind(ranged)
+	melee_view.set_range_visible(true)
+	ranged_view.set_range_visible(true)
+	var melee_radius: float = ((melee_view.get_node("RangeRing") as MeshInstance3D).mesh as TorusMesh).outer_radius
+	var ranged_radius: float = ((ranged_view.get_node("RangeRing") as MeshInstance3D).mesh as TorusMesh).outer_radius
+	assert_gt(ranged_radius, melee_radius)
+
+
+func test_hiding_range_hides_the_ring() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	view.set_range_visible(true)
+	view.set_range_visible(false)
+	assert_false(view.is_range_visible())
+	assert_false((view.get_node("RangeRing") as MeshInstance3D).visible)
+
+
+func test_showing_range_twice_keeps_one_ring() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	view.set_range_visible(true)
+	view.set_range_visible(true)
+	assert_eq(view.find_children("RangeRing*", "MeshInstance3D", false, false).size(), 1)
+
+
+func test_hiding_range_before_it_was_ever_shown_does_nothing() -> void:
+	var view: UnitView = _bind(Factory.make_hero(Team.Id.BLUE, Vector2.ZERO))
+	view.set_range_visible(false)
+	assert_null(view.get_node_or_null("RangeRing"))
 
 
 func test_model_punches_when_the_unit_attacks() -> void:

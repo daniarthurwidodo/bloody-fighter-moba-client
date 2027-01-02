@@ -95,6 +95,7 @@ func _add_pc_input() -> void:
 	pc_input.direction_changed.connect(_on_move_direction_changed)
 	pc_input.attack_clicked.connect(_on_attack_clicked)
 	pc_input.skill_pressed.connect(_on_skill_pressed)
+	pc_input.range_held_changed.connect(_on_range_held_changed)
 
 
 func _on_attack_clicked(screen_position: Vector2) -> void:
@@ -104,6 +105,14 @@ func _on_attack_clicked(screen_position: Vector2) -> void:
 	var enemy: Unit = PickMath.pick_enemy(point, _sim.units, GameData.HUMAN_TEAM)
 	if enemy != null:
 		_sim.submit(AttackCommand.new(_hero, enemy))
+
+
+func _on_range_held_changed(is_held: bool) -> void:
+	var hero_view: UnitView = _views.get(_hero)
+	if hero_view == null:
+		Log.warn("match", "range key changed but the hero has no view yet")
+		return
+	hero_view.set_range_visible(is_held)
 
 
 func _on_skill_pressed(slot: int) -> void:
